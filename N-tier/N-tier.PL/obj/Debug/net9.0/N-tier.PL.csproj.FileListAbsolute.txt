@@ -1,0 +1,8 @@
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.AssemblyInfoInputs.cache
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.AssemblyInfo.cs
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.csproj.CoreCompileInputs.cache
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.RazorAssemblyInfo.cache
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.PL\obj\Debug\net9.0\N-tier.PL.RazorAssemblyInfo.cs

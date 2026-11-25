@@ -1,0 +1,4 @@
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.BLL\obj\Debug\net9.0\N-tier.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.BLL\obj\Debug\net9.0\N-tier.BLL.AssemblyInfoInputs.cache
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.BLL\obj\Debug\net9.0\N-tier.BLL.AssemblyInfo.cs
+C:\Users\CompUprint\OneDrive\Documents\C# DEPI\session 1\N-tier\N-tier.BLL\obj\Debug\net9.0\N-tier.BLL.csproj.CoreCompileInputs.cache
