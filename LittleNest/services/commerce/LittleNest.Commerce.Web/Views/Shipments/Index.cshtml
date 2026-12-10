@@ -1,0 +1,163 @@
+
+@model List<LittleNest.Commerce.BLL.DTOs.ShipmentDto>
+
+@{
+    ViewData["Title"] = "Shipments";
+}
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Shipment Management</h2>
+            <p class="text-muted mb-0">
+                Track and manage seller order shipments.
+            </p>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No shipments found for this seller order.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Shipment ID</th>
+                                <th>Tracking Number</th>
+                                <th>Shipping Status</th>
+                                <th>Shipped At</th>
+                                <th>Delivered At</th>
+                                <th style="min-width: 190px;">Update Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var shipment in Model)
+                            {
+                                var statusClass = shipment.ShippingStatus switch
+                                {
+                                    "Delivered" => "bg-success",
+                                    "Cancelled" => "bg-danger",
+                                    "InTransit" => "bg-primary",
+                                    "Shipped" => "bg-info text-dark",
+                                    _ => "bg-secondary"
+                                };
+
+                                <tr>
+                                    <td class="fw-bold">
+                                        #@shipment.ShipmentId
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(shipment.TrackingNumber)
+                                            ? "Not Assigned"
+                                            : shipment.TrackingNumber)
+                                    </td>
+
+                                    <td>
+                                        <span class="badge @statusClass">
+                                            @shipment.ShippingStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @(shipment.ShippedAt?.ToString("dd/MM/yyyy HH:mm") ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @(shipment.DeliveredAt?.ToString("dd/MM/yyyy HH:mm") ?? "-")
+                                    </td>
+
+                                    <td>
+                                        <form asp-controller="Shipments"
+                                              asp-action="UpdateStatus"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="shipmentId"
+                                                   value="@shipment.ShipmentId" />
+
+                                            <input type="hidden"
+                                                   name="sellerOrderId"
+                                                   value="@shipment.SellerOrderId" />
+
+                                            <select name="shippingStatus"
+                                                    class="form-select form-select-sm mb-2"
+                                                    required>
+
+                                                <option value="Pending"
+                                                        selected="@(shipment.ShippingStatus == "Pending")">
+                                                    Pending
+                                                </option>
+
+                                                <option value="Shipped"
+                                                        selected="@(shipment.ShippingStatus == "Shipped")">
+                                                    Shipped
+                                                </option>
+
+                                                <option value="InTransit"
+                                                        selected="@(shipment.ShippingStatus == "InTransit")">
+                                                    In Transit
+                                                </option>
+
+                                                <option value="Delivered"
+                                                        selected="@(shipment.ShippingStatus == "Delivered")">
+                                                    Delivered
+                                                </option>
+
+                                                <option value="Cancelled"
+                                                        selected="@(shipment.ShippingStatus == "Cancelled")">
+                                                    Cancelled
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm w-100">
+                                                Update Status
+                                            </button>
+
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    }
+
+</div>

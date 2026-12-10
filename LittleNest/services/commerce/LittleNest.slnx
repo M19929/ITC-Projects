@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LittleNest.BLL/LittleNest.BLL.csproj" />
+  <Project Path="LittleNest.DAL/LittleNest.DAL.csproj" />
+  <Project Path="LittleNest.Web/LittleNest.Web.csproj" />
+</Solution>

@@ -1,0 +1,12 @@
+{
+  "name": "littlenest-e2e",
+  "private": true,
+  "description": "Cross-service API + browser verification for the LittleNest backends (Identity :5101, Commerce :5102).",
+  "scripts": {
+    "test": "playwright test --trace off",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

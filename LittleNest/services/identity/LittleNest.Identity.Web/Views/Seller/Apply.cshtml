@@ -1,0 +1,32 @@
+@model SellerApplicationViewModel
+@{
+    ViewData["Title"] = "Seller application";
+}
+
+<h1>Seller application</h1>
+<p>Submitting an application keeps your role as customer until an admin approves it.</p>
+
+<form asp-action="Apply" method="post" class="col-lg-6">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="StoreName" class="form-label"></label>
+        <input asp-for="StoreName" class="form-control" />
+        <span asp-validation-for="StoreName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StoreDescription" class="form-label"></label>
+        <textarea asp-for="StoreDescription" class="form-control" maxlength="1000"></textarea>
+        <span asp-validation-for="StoreDescription" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit application</button>
+    <a class="btn btn-link" asp-action="Status">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

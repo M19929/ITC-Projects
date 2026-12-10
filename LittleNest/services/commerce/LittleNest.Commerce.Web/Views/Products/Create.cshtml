@@ -1,0 +1,140 @@
+﻿@model LittleNest.Commerce.Web.ViewModels.CreateProductViewModel
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Add New Product</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ProductName" class="form-label">
+                        Product Name
+                    </label>
+                    <input asp-for="ProductName" class="form-control" />
+                    <span asp-validation-for="ProductName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">
+                        Description
+                    </label>
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"></textarea>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Price" class="form-label">
+                            Price
+                        </label>
+                        <input asp-for="Price"
+                               type="number"
+                               step="0.01"
+                               class="form-control" />
+                        <span asp-validation-for="Price"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="StockQuantity" class="form-label">
+                            Stock Quantity
+                        </label>
+                        <input asp-for="StockQuantity"
+                               type="number"
+                               class="form-control" />
+                        <span asp-validation-for="StockQuantity"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Sku" class="form-label">SKU</label>
+                    <input asp-for="Sku" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label">
+                        Category
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="Model.Categories"
+                            class="form-select">
+                        <option value="0">-- Select Category --</option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SellerId" class="form-label">
+                        Seller ID
+                    </label>
+                    <input asp-for="SellerId"
+                           type="number"
+                           class="form-control" />
+                    <span asp-validation-for="SellerId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MinAgeMonths" class="form-label">
+                            Minimum Age (Months)
+                        </label>
+                        <input asp-for="MinAgeMonths"
+                               type="number"
+                               class="form-control" />
+                        <span asp-validation-for="MinAgeMonths"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MaxAgeMonths" class="form-label">
+                            Maximum Age (Months)
+                        </label>
+                        <input asp-for="MaxAgeMonths"
+                               type="number"
+                               class="form-control" />
+                        <span asp-validation-for="MaxAgeMonths"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">
+                        Save Product
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

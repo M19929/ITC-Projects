@@ -1,0 +1,21 @@
+# Local SQL Server for LittleNest (both services share LittleNestDB).
+# Usage: docker compose --env-file .env up -d sql
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: littlenest-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?set SA_PASSWORD in .env}
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - littlenest-sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  littlenest-sql-data:

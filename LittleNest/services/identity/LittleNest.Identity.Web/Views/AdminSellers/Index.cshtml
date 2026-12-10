@@ -1,0 +1,65 @@
+@model IReadOnlyList<SellerApplicationListItemDto>
+@{
+    ViewData["Title"] = "Seller applications";
+}
+
+<h1>Seller applications</h1>
+
+@if (Model.Count == 0)
+{
+    <p>No seller applications yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Applicant</th>
+                <th>Store</th>
+                <th>Status</th>
+                <th>Role</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.FullName
+                        <div class="text-muted">@item.Email</div>
+                    </td>
+
+                    <td>
+                        @item.StoreName
+                        @if (!string.IsNullOrWhiteSpace(item.StoreDescription))
+                        {
+                            <div class="text-muted">@item.StoreDescription</div>
+                        }
+                    </td>
+
+                    <td>@item.ApprovalStatus</td>
+                    <td>@item.Role</td>
+
+                    <td class="text-end">
+                        @if (item.ApprovalStatus != ApprovalStatus.Approved || item.Role != UserRole.Seller)
+                        {
+                            <form asp-action="Approve" asp-route-id="@item.SellerID" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                            </form>
+                        }
+
+                        @if (item.ApprovalStatus != ApprovalStatus.Rejected || item.Role != UserRole.Customer)
+                        {
+                            <form asp-action="Reject" asp-route-id="@item.SellerID" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

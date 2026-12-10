@@ -1,0 +1,32 @@
+@model SellerApplicationViewModel
+@{
+    ViewData["Title"] = "Store profile";
+}
+
+<h1>Store profile</h1>
+<p>This page is available to approved sellers only. Product and order management are separate.</p>
+
+<form asp-action="Store" method="post" class="col-lg-6">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="StoreName" class="form-label"></label>
+        <input asp-for="StoreName" class="form-control" />
+        <span asp-validation-for="StoreName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StoreDescription" class="form-label"></label>
+        <textarea asp-for="StoreDescription" class="form-control" maxlength="1000"></textarea>
+        <span asp-validation-for="StoreDescription" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save store</button>
+    <a class="btn btn-link" asp-action="Status">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

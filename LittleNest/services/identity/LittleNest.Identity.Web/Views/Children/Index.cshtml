@@ -1,0 +1,45 @@
+@model IReadOnlyList<ChildProfileDto>
+@{
+    ViewData["Title"] = "Children";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Child profiles</h1>
+    <a class="btn btn-primary" asp-action="Create">Add child</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>You have not added a child profile yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Date of birth</th>
+                <th>Gender</th>
+                <th>Interests</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var child in Model)
+        {
+            <tr>
+                <td>@child.ChildName</td>
+                <td>@child.DateOfBirth.ToString("yyyy-MM-dd")</td>
+                <td>@child.Gender</td>
+                <td>@child.Interests</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@child.ChildID">Edit</a>
+                    <form asp-action="Delete" asp-route-id="@child.ChildID" method="post" class="d-inline" onsubmit="return confirm('Delete this child profile?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

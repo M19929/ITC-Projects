@@ -1,0 +1,28 @@
+@model AddressViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="City" class="form-label"></label>
+    <input asp-for="City" class="form-control" />
+    <span asp-validation-for="City" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Street" class="form-label"></label>
+    <input asp-for="Street" class="form-control" />
+    <span asp-validation-for="Street" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="BuildingNumber" class="form-label"></label>
+    <input asp-for="BuildingNumber" class="form-control" />
+    <span asp-validation-for="BuildingNumber" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ApartmentNumber" class="form-label"></label>
+    <input asp-for="ApartmentNumber" class="form-control" />
+    <span asp-validation-for="ApartmentNumber" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="PostalCode" class="form-label"></label>
+    <input asp-for="PostalCode" class="form-control" />
+    <span asp-validation-for="PostalCode" class="text-danger"></span>
+</div>

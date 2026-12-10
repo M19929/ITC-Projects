@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">LittleNest</h1>
+    <p class="lead">Sign in to manage your profile, children, addresses, cart, and wishlist.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Account</h2>
+                <p>Register, sign in, and update the profile that belongs to you.</p>
+                <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">Login</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Family</h2>
+                <p>Keep child profiles and delivery addresses on your own account.</p>
+                <a class="btn btn-outline-primary" asp-controller="Children" asp-action="Index">Children</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Shopping</h2>
+                <p>Save products to a cart or wishlist using a product id from the catalog.</p>
+                <a class="btn btn-outline-primary" asp-controller="Cart" asp-action="Index">Cart</a>
+            </div>
+        </div>
+    </div>
+</div>

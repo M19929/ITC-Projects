@@ -1,0 +1,88 @@
+@model CartDto
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<h1>Cart</h1>
+<p>Add a product by its id. Catalog pages can post <code>productId</code> and <code>quantity</code> to this action. Stock is checked and is not changed here.</p>
+
+<form asp-action="Add" method="post" class="row g-2 align-items-end mb-4">
+    @Html.AntiForgeryToken()
+
+    <div class="col-auto">
+        <label class="form-label" for="ProductId">Product id</label>
+        <input class="form-control" type="number" min="1" name="ProductId" id="ProductId" required />
+    </div>
+
+    <div class="col-auto">
+        <label class="form-label" for="Quantity">Quantity</label>
+        <input class="form-control" type="number" min="1" max="100000" name="Quantity" id="Quantity" value="1" required />
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Add to cart</button>
+    </div>
+</form>
+
+@if (Model.Items.Count == 0)
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Line total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>
+                        @item.ProductName
+                        <div class="text-muted">@item.SKU · id @item.ProductID</div>
+
+                        @if (!item.IsAvailable)
+                        {
+                            <span class="badge text-bg-warning">Unavailable (stock @item.StockQuantity, active: @item.IsActive)</span>
+                        }
+                    </td>
+
+                    <td>EGP @item.UnitPrice.ToString("0.00")</td>
+
+                    <td style="max-width: 9rem;">
+                        <form asp-action="Update" method="post" class="d-flex gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@item.ProductID" />
+                            <input class="form-control" type="number" min="1" max="@item.StockQuantity" name="quantity" value="@item.Quantity" />
+                            <button type="submit" class="btn btn-outline-secondary">Update</button>
+                        </form>
+                    </td>
+
+                    <td>EGP @item.LineTotal.ToString("0.00")</td>
+
+                    <td class="text-end">
+                        <form asp-action="Remove" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@item.ProductID" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="3" class="text-end">Total</th>
+                <th>EGP @Model.Total.ToString("0.00")</th>
+                <th></th>
+            </tr>
+        </tfoot>
+    </table>
+}

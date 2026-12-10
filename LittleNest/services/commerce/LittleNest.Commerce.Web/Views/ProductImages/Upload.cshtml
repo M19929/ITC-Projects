@@ -1,0 +1,69 @@
+﻿@model LittleNest.Commerce.Web.ViewModels.ProductImageViewModel
+
+@{
+    ViewData["Title"] = "Upload Product Image";
+}
+
+<div class="container mt-4">
+
+    <h2>Upload Product Image</h2>
+    <p>Product: @ViewBag.ProductName</p>
+
+    <form asp-controller="ProductImages"
+          asp-action="Upload"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="ProductId" />
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="ImageFile" class="form-label">
+                Select Image
+            </label>
+
+            <input asp-for="ImageFile"
+                   type="file"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png,.webp" />
+
+            <span asp-validation-for="ImageFile"
+                  class="text-danger"></span>
+
+            <small class="text-muted">
+                Allowed formats: JPG, JPEG, PNG, WEBP. Maximum size: 5 MB.
+            </small>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsPrimary"
+                   class="form-check-input" />
+
+            <label asp-for="IsPrimary" class="form-check-label">
+                Set as primary image
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Upload Image
+        </button>
+
+        <a asp-controller="ProductImages"
+           asp-action="Index"
+           asp-route-id="@Model.ProductId"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

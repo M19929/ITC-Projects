@@ -1,0 +1,130 @@
+
+@model LittleNest.Commerce.BLL.DTOs.OrderDetailsDto
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-5 mb-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Order Details</h2>
+        <span class="badge bg-warning text-dark">
+            @Model.OrderStatus
+        </span>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Order Information</h5>
+
+            <p><strong>Order Number:</strong> #@Model.OrderId</p>
+
+            <p>
+                <strong>Order Date:</strong>
+                @(Model.OrderDate?.ToString("dd/MM/yyyy") ?? "N/A")
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                EGP @Model.TotalAmount.ToString("N2")
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                @Model.OrderStatus
+            </p>
+        </div>
+    </div>
+
+    <h4 class="mb-3">Seller Orders</h4>
+
+    @foreach (var sellerOrder in Model.SellerOrders)
+    {
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header d-flex justify-content-between">
+                <strong>@sellerOrder.StoreName</strong>
+
+                <span class="badge bg-secondary">
+                    @sellerOrder.Status
+                </span>
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Seller Order:</strong>
+                    #@sellerOrder.SellerOrderId
+                </p>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Image</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in sellerOrder.Items)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                        {
+                                            <img src="@item.ImageUrl"
+                                                 alt="@item.ProductName"
+                                                 width="65"
+                                                 height="65"
+                                                 loading="lazy" decoding="async"
+                                                 style="object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <span>No Image</span>
+                                        }
+                                    </td>
+
+                                    <td>@item.Quantity</td>
+
+                                    <td>EGP @item.UnitPrice.ToString("N2")</td>
+
+                                    <td>EGP @item.Subtotal.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="text-end">
+                    <strong>
+                        Seller Subtotal:
+                        EGP @sellerOrder.Subtotal.ToString("N2")
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <div class="text-end mt-4">
+        <h4>
+            Total:
+            EGP @Model.TotalAmount.ToString("N2")
+        </h4>
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary mt-3">
+        Continue Shopping
+    </a>
+
+</div>

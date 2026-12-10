@@ -1,0 +1,69 @@
+
+@model List<LittleNest.Commerce.BLL.DTOs.PaymentDto>
+
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Payments for Order #@ViewBag.OrderId</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No payments found for this order.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Payment Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var payment in Model)
+                    {
+                        <tr>
+                            <td>@payment.PaymentId</td>
+                            <td>EGP @payment.Amount.ToString("N2")</td>
+                            <td>@payment.PaymentMethod</td>
+                            <td>@payment.PaymentStatus</td>
+                            <td>
+                                @(payment.PaymentDate?.ToString("yyyy-MM-dd HH:mm") ?? "Not paid yet")
+                            </td>
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@payment.PaymentId"
+                                   class="btn btn-sm btn-primary">
+                                    Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
