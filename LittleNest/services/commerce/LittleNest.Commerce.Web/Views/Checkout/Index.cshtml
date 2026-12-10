@@ -1,0 +1,75 @@
+
+@model LittleNest.Commerce.Web.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-5 mb-5">
+    <h2 class="mb-4">Complete Your Order</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-controller="Checkout"
+                  asp-action="Index"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="UserId" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="AddressId" class="form-label">
+                        Select Delivery Address
+                    </label>
+
+                    <select asp-for="AddressId"
+                            asp-items="Model.Addresses"
+                            class="form-select">
+                        <option value="">Choose an address</option>
+                    </select>
+
+                    <span asp-validation-for="AddressId"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="PaymentMethod" class="form-label">
+                        Payment Method
+                    </label>
+
+                    <select asp-for="PaymentMethod"
+                            class="form-select">
+                        <option value="CashOnDelivery">
+                            Cash On Delivery
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="PaymentMethod"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Place Order
+                </button>
+
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   asp-route-userId="@Model.UserId"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    Back to Cart
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

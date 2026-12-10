@@ -1,0 +1,83 @@
+
+@model List<LittleNest.Commerce.BLL.DTOs.InventoryDto>
+
+@{
+    ViewData["Title"] = "Low Stock Products";
+    int threshold = ViewBag.Threshold ?? 5;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Low Stock Products</h2>
+
+        <a asp-action="Index"
+           asp-route-threshold="@threshold"
+           class="btn btn-secondary">
+            Back to Inventory
+        </a>
+    </div>
+
+    <div class="alert alert-warning">
+        Showing products with stock quantity less than or equal to
+        <strong>@threshold</strong>.
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-success">
+            No low stock products found.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Current Stock</th>
+                        <th>Product Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>@product.ProductId</td>
+                            <td>@product.ProductName</td>
+                            <td>@(product.Sku ?? "-")</td>
+                            <td>@(product.CategoryName ?? "-")</td>
+                            <td>EGP @product.Price.ToString("N2")</td>
+
+                            <td>
+                                @if (product.StockQuantity == 0)
+                                {
+                                    <span class="badge bg-danger">
+                                        Out of Stock
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        @product.StockQuantity
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @(product.IsActive ? "Active" : "Inactive")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

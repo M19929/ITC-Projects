@@ -1,0 +1,93 @@
+
+@model LittleNest.Commerce.Web.ViewModels.UpdateProductAgeGroupsViewModel
+
+@{
+    ViewData["Title"] = "Product Age Groups";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-2">Product Age Groups</h2>
+
+    <p class="text-muted">
+        Product: <strong>@ViewBag.ProductName</strong>
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="AgeGroups" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="ProductId" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                @if (Model.AgeGroups.Count == 0)
+                {
+                    <div class="alert alert-info">
+                        No age groups are available.
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        Select the age groups suitable for this product.
+                    </p>
+
+                    @for (int i = 0; i < Model.AgeGroups.Count; i++)
+                    {
+                        <div class="border rounded p-3 mb-3">
+
+                            <input type="hidden"
+                                   asp-for="AgeGroups[i].AgeGroupId" />
+
+                            <input type="hidden"
+                                   asp-for="AgeGroups[i].GroupName" />
+
+                            <input type="hidden"
+                                   asp-for="AgeGroups[i].MinAgeMonths" />
+
+                            <input type="hidden"
+                                   asp-for="AgeGroups[i].MaxAgeMonths" />
+
+                            <div class="form-check">
+                                <input asp-for="AgeGroups[i].IsSelected"
+                                       class="form-check-input" />
+
+                                <label asp-for="AgeGroups[i].IsSelected"
+                                       class="form-check-label fw-bold">
+                                    @Model.AgeGroups[i].GroupName
+                                </label>
+                            </div>
+
+                            <small class="text-muted">
+                                Age Range:
+                                @Model.AgeGroups[i].MinAgeMonths -
+                                @Model.AgeGroups[i].MaxAgeMonths Months
+                            </small>
+
+                        </div>
+                    }
+                }
+
+                <button type="submit" class="btn btn-primary">
+                    Save Age Groups
+                </button>
+
+                <a asp-controller="Products"
+                   asp-action="Details"
+                   asp-route-id="@Model.ProductId"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

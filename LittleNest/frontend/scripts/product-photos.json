@@ -1,0 +1,906 @@
+{
+ "striped-cotton-baby-bodysuit": {
+  "colors": [
+   {
+    "name": "Rainbow Stripe",
+    "file": "File:Baby Onesie (49876451731).jpg"
+   },
+   {
+    "name": "Sky Blue",
+    "file": "File:Baby in an infant bodysuit.jpg",
+    "views": [
+     {
+      "file": "File:Baby in an infant bodysuit 2.jpg"
+     }
+    ]
+   }
+  ],
+  "display": "Striped Cotton Baby Bodysuit"
+ },
+ "babygrow-and-striped-hat-set": {
+  "colors": [
+   {
+    "name": "Oatmeal",
+    "file": "File:Baby wearing hat and babygrow.jpg"
+   }
+  ],
+  "display": "Babygrow & Striped Hat Set"
+ },
+ "glass-baby-bottle-240-ml": {
+  "colors": [
+   {
+    "name": "Clear",
+    "file": "File:Baby bottle.jpg"
+   }
+  ],
+  "display": "Glass Baby Bottle (240 ml)"
+ },
+ "orthodontic-pacifier": {
+  "colors": [
+   {
+    "name": "Sky",
+    "file": "File:Pacifier for newborn, 2015-08-03.jpg"
+   }
+  ],
+  "display": "Orthodontic Pacifier"
+ },
+ "waterproof-feeding-bib": {
+  "colors": [
+   {
+    "name": "Print",
+    "file": "File:Bavaglino.jpg"
+   }
+  ],
+  "display": "Waterproof Feeding Bib"
+ },
+ "cellular-baby-blanket": {
+  "colors": [
+   {
+    "name": "Duck Egg",
+    "file": "File:Mothercare baby blanket made with Acrilan.jpg"
+   }
+  ],
+  "display": "Cellular Baby Blanket"
+ },
+ "knitted-baby-booties": {
+  "colors": [
+   {
+    "name": "Bubblegum Pink",
+    "file": "File:BOTITAS.jpg"
+   },
+   {
+    "name": "Buttercup Yellow",
+    "file": "File:Booties, pair infant's (AM 1996.69.19-1).jpg"
+   }
+  ],
+  "display": "Knitted Baby Booties"
+ },
+ "rainbow-teether-ring": {
+  "colors": [
+   {
+    "name": "Rainbow",
+    "file": "File:Plastic baby rattle toy.jpg"
+   }
+  ],
+  "display": "Rainbow Teether Ring"
+ },
+ "bead-rattle-wand": {
+  "colors": [
+   {
+    "name": "Bright",
+    "file": "File:Plastic baby rattle toy 2.jpg"
+   }
+  ],
+  "display": "Bead Rattle Wand"
+ },
+ "crochet-baby-beanie": {
+  "colors": [
+   {
+    "name": "Cobalt Blue",
+    "file": "File:Blue knit-cap beanie by RobertLender.jpeg"
+   },
+   {
+    "name": "Rose",
+    "recolor_from": "File:Blue knit-cap beanie by RobertLender.jpeg",
+    "hex": "#D97A93"
+   },
+   {
+    "name": "Mustard",
+    "recolor_from": "File:Blue knit-cap beanie by RobertLender.jpeg",
+    "hex": "#D9A23B"
+   }
+  ],
+  "display": "Crochet Baby Beanie"
+ },
+ "lion-roar-toddler-tee": {
+  "colors": [
+   {
+    "name": "Sunset Orange",
+    "file": "File:Ik brul voor oranje baby bodysuit, Oude Pekela (2019) 01.jpg",
+    "views": [
+     {
+      "file": "File:Ik brul voor oranje baby bodysuit, Oude Pekela (2019) 02.jpg"
+     }
+    ]
+   },
+   {
+    "name": "Ocean Blue",
+    "recolor_from": "File:Ik brul voor oranje baby bodysuit, Oude Pekela (2019) 01.jpg",
+    "hex": "#3F7FC4",
+    "views": [
+     {
+      "recolor_from": "File:Ik brul voor oranje baby bodysuit, Oude Pekela (2019) 02.jpg",
+      "hex": "#3F7FC4"
+     }
+    ]
+   },
+   {
+    "name": "Leaf Green",
+    "recolor_from": "File:Ik brul voor oranje baby bodysuit, Oude Pekela (2019) 01.jpg",
+    "hex": "#4E9A5B",
+    "views": [
+     {
+      "recolor_from": "File:Ik brul voor oranje baby bodysuit, Oude Pekela (2019) 02.jpg",
+      "hex": "#4E9A5B"
+     }
+    ]
+   }
+  ],
+  "display": "Lion Roar Toddler Tee"
+ },
+ "toddler-tee-and-shorts-set-4-pcs": {
+  "colors": [
+   {
+    "name": "Mixed Prints",
+    "file": "File:Conjuntitos.jpg"
+   }
+  ],
+  "display": "Toddler Tee & Shorts Set (4 pcs)"
+ },
+ "waterproof-rain-suit": {
+  "colors": [
+   {
+    "name": "Lagoon Teal",
+    "file": "File:Parkdress størrelse 86.jpg"
+   },
+   {
+    "name": "Sunshine Yellow",
+    "recolor_from": "File:Parkdress størrelse 86.jpg",
+    "hex": "#E8B931",
+    "source_hue": 190
+   },
+   {
+    "name": "Coral",
+    "recolor_from": "File:Parkdress størrelse 86.jpg",
+    "hex": "#E2725B",
+    "source_hue": 190
+   }
+  ],
+  "display": "Waterproof Rain Suit"
+ },
+ "rainbow-tulle-party-dress": {
+  "colors": [
+   {
+    "name": "Pastel Rainbow",
+    "file": "File:Baby girl's dress.jpg"
+   }
+  ],
+  "display": "Rainbow Tulle Party Dress"
+ },
+ "flower-mary-jane-shoes": {
+  "colors": [
+   {
+    "name": "Cherry Red",
+    "file": "File:Pair of kids shoes.jpg"
+   },
+   {
+    "name": "Navy",
+    "recolor_from": "File:Pair of kids shoes.jpg",
+    "hex": "#2F4170",
+    "source_hue": 0,
+    "hue_range": 16
+   }
+  ],
+  "display": "Flower Mary Jane Shoes"
+ },
+ "wooden-shape-sorter": {
+  "colors": [
+   {
+    "name": "Natural",
+    "file": "File:Wooden shape sorter 01.jpg",
+    "views": [
+     {
+      "file": "File:Wooden shape sorter 03.jpg"
+     }
+    ]
+   }
+  ],
+  "display": "Wooden Shape Sorter"
+ },
+ "interlocking-building-cubes": {
+  "colors": [
+   {
+    "name": "Classic",
+    "file": "File:Bri-Plax Interlocking Building Cubes - Hilary Fisher Page 1939.jpg"
+   }
+  ],
+  "display": "Interlocking Building Cubes"
+ },
+ "toddler-straw-sippy-cup": {
+  "colors": [
+   {
+    "name": "Sunny",
+    "file": "File:Evorie toddler water bottles-3.jpg",
+    "crop": [
+     0.02,
+     0.05,
+     0.57,
+     0.98
+    ],
+    "pad": true,
+    "views": [
+     {
+      "file": "File:Evorie Tritan water bottle.jpg",
+      "pad": true
+     }
+    ]
+   }
+  ],
+  "display": "Toddler Straw Sippy Cup"
+ },
+ "everyday-cotton-tee": {
+  "colors": [
+   {
+    "name": "Navy",
+    "file": "File:VDL, Busworld Europe 2025, Brussels (20251002-P1051717).jpg",
+    "crop": [
+     0.05,
+     0.36,
+     0.52,
+     0.88
+    ]
+   },
+   {
+    "name": "White",
+    "file": "File:VDL, Busworld Europe 2025, Brussels (20251002-P1051717).jpg",
+    "crop": [
+     0.5,
+     0.36,
+     0.97,
+     0.88
+    ]
+   }
+  ],
+  "display": "Everyday Cotton Tee"
+ },
+ "cotton-cargo-shorts": {
+  "colors": [
+   {
+    "name": "Khaki",
+    "file": "File:HK NP 北角 North Point 電照街 Tin Chiu Street 渣華道 Java Road 海璇 Victoria Harbour 北角匯 North shopping mall Uniqlo clothing shop spring February 2022 Px3 38.jpg",
+    "crop": [
+     0.0,
+     0.04,
+     0.51,
+     1.0
+    ]
+   },
+   {
+    "name": "Olive",
+    "file": "File:HK NP 北角 North Point 電照街 Tin Chiu Street 渣華道 Java Road 海璇 Victoria Harbour 北角匯 North shopping mall Uniqlo clothing shop spring February 2022 Px3 38.jpg",
+    "crop": [
+     0.47,
+     0.04,
+     1.0,
+     1.0
+    ]
+   }
+  ],
+  "display": "Cotton Cargo Shorts"
+ },
+ "pullover-hoodie": {
+  "colors": [
+   {
+    "name": "Berry Red",
+    "file": "File:A kid wearing a red hoodie riding a blue Penny Board.jpg",
+    "crop": [
+     0.08,
+     0.0,
+     0.66,
+     0.92
+    ]
+   },
+   {
+    "name": "Forest Green",
+    "recolor_from": "File:A kid wearing a red hoodie riding a blue Penny Board.jpg",
+    "hex": "#2F6B4A",
+    "crop": [
+     0.08,
+     0.0,
+     0.66,
+     0.92
+    ],
+    "source_hue": 350,
+    "hue_range": 16
+   },
+   {
+    "name": "Royal Blue",
+    "recolor_from": "File:A kid wearing a red hoodie riding a blue Penny Board.jpg",
+    "hex": "#2D5BB5",
+    "crop": [
+     0.08,
+     0.0,
+     0.66,
+     0.92
+    ],
+    "source_hue": 350,
+    "hue_range": 16
+   }
+  ],
+  "display": "Pullover Hoodie"
+ },
+ "crew-neck-sweatshirt": {
+  "colors": [
+   {
+    "name": "Heather Grey",
+    "file": "File:HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store 冬季 winter December 2022 Px3 01.jpg",
+    "crop": [
+     0.01,
+     0.08,
+     0.41,
+     0.49
+    ],
+    "pad": true
+   },
+   {
+    "name": "Ice Blue",
+    "file": "File:HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store 冬季 winter December 2022 Px3 01.jpg",
+    "crop": [
+     0.38,
+     0.08,
+     0.82,
+     0.49
+    ],
+    "pad": true
+   }
+  ],
+  "display": "Crew Neck Sweatshirt"
+ },
+ "fleece-joggers": {
+  "colors": [
+   {
+    "name": "Heather Grey",
+    "file": "File:HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store 冬季 winter December 2022 Px3 01.jpg",
+    "crop": [
+     0.02,
+     0.53,
+     0.35,
+     0.99
+    ],
+    "pad": true
+   },
+   {
+    "name": "Oat",
+    "file": "File:HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store 冬季 winter December 2022 Px3 01.jpg",
+    "crop": [
+     0.29,
+     0.53,
+     0.57,
+     0.99
+    ],
+    "pad": true
+   },
+   {
+    "name": "Slate Blue",
+    "file": "File:HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store 冬季 winter December 2022 Px3 01.jpg",
+    "crop": [
+     0.52,
+     0.53,
+     0.79,
+     0.99
+    ],
+    "pad": true
+   }
+  ],
+  "display": "Fleece Joggers"
+ },
+ "lightweight-running-sneakers": {
+  "colors": [
+   {
+    "name": "Navy",
+    "file": "File:Calzado fabricado mediante la tecnología 3D Bonding.jpg"
+   }
+  ],
+  "display": "Lightweight Running Sneakers"
+ },
+ "printed-school-backpack": {
+  "colors": [
+   {
+    "name": "Top Dog",
+    "file": "File:My New Back Pack (4019990673).jpg",
+    "crop": [
+     0.0,
+     0.0,
+     1.0,
+     0.82
+    ]
+   }
+  ],
+  "display": "Printed School Backpack"
+ },
+ "wide-mouth-water-bottle-1-l": {
+  "colors": [
+   {
+    "name": "Tangerine",
+    "file": "File:Multi-use water bottle.JPG",
+    "crop": [
+     0.1,
+     0.05,
+     0.38,
+     0.95
+    ],
+    "pad": true
+   },
+   {
+    "name": "Ocean Blue",
+    "file": "File:Multi-use water bottle.JPG",
+    "crop": [
+     0.36,
+     0.05,
+     0.63,
+     0.95
+    ],
+    "pad": true
+   },
+   {
+    "name": "Lime",
+    "file": "File:Multi-use water bottle.JPG",
+    "crop": [
+     0.61,
+     0.05,
+     0.89,
+     0.95
+    ],
+    "pad": true
+   }
+  ],
+  "display": "Wide-Mouth Water Bottle (1 L)"
+ },
+ "lunch-bag-and-snack-box-set": {
+  "colors": [
+   {
+    "name": "Graffiti Print",
+    "file": "File:Dried fruit and nuts mix for kid snacks (15093547798).jpg"
+   }
+  ],
+  "display": "Lunch Bag & Snack Box Set"
+ },
+ "junior-chemistry-lab": {
+  "colors": [
+   {
+    "name": "Standard",
+    "file": "File:DJC-GROSS.jpg"
+   }
+  ],
+  "display": "Junior Chemistry Lab"
+ },
+ "wooden-pyramid-puzzle": {
+  "colors": [
+   {
+    "name": "Natural",
+    "file": "File:Mech puzzle 4 assembled.jpg",
+    "views": [
+     {
+      "file": "File:Mech puzzle 4 disassembled.jpg"
+     }
+    ]
+   }
+  ],
+  "display": "Wooden Pyramid Puzzle"
+ },
+ "wooden-burr-puzzle": {
+  "colors": [
+   {
+    "name": "Natural",
+    "file": "File:Box-puzzle-assembled.jpg",
+    "views": [
+     {
+      "file": "File:Box-puzzle-disassembled.jpg"
+     }
+    ]
+   }
+  ],
+  "display": "Wooden Burr Puzzle"
+ },
+ "kids-baseball-cap": {
+  "colors": [
+   {
+    "name": "Denim Blue",
+    "file": "File:SCO Group two baseball caps.jpg",
+    "crop": [
+     0.0,
+     0.05,
+     0.56,
+     0.95
+    ],
+    "pad": true,
+    "views": [
+     {
+      "file": "File:Blue baseball cap on wooden table.jpg"
+     }
+    ]
+   },
+   {
+    "name": "Stone White",
+    "file": "File:SCO Group two baseball caps.jpg",
+    "crop": [
+     0.47,
+     0.05,
+     1.0,
+     0.95
+    ],
+    "pad": true
+   }
+  ],
+  "display": "Kids Baseball Cap"
+ },
+ "silicone-catch-all-bib": {
+  "display": "Silicone Catch-All Bib",
+  "colors": [
+   {
+    "name": "Ocean Blue",
+    "file": "pexels:9305088"
+   }
+  ]
+ },
+ "infrared-baby-thermometer": {
+  "display": "Infrared Baby Thermometer",
+  "colors": [
+   {
+    "name": "White",
+    "file": "pexels:7946798",
+    "views": [
+     {
+      "file": "pexels:7946797"
+     }
+    ]
+   }
+  ]
+ },
+ "mini-clawfoot-baby-bathtub": {
+  "display": "Mini Clawfoot Baby Bathtub",
+  "colors": [
+   {
+    "name": "White",
+    "file": "pexels:914253",
+    "views": [
+     {
+      "file": "pexels:1183960"
+     }
+    ]
+   }
+  ]
+ },
+ "gentle-baby-skincare-duo": {
+  "display": "Gentle Baby Skincare Duo",
+  "colors": [
+   {
+    "name": "Calendula",
+    "file": "pexels:15569178",
+    "views": [
+     {
+      "file": "pexels:15569177"
+     }
+    ]
+   }
+  ]
+ },
+ "wooden-baby-hairbrush": {
+  "display": "Wooden Baby Hairbrush",
+  "colors": [
+   {
+    "name": "Natural Beech",
+    "file": "pexels:9096593"
+   }
+  ]
+ },
+ "fast-digital-bottle-warmer": {
+  "display": "Fast Digital Bottle Warmer",
+  "colors": [
+   {
+    "name": "White",
+    "file": "File:Philips AVENT Digital Bottle Warmer (2019) 06.jpg",
+    "views": [
+     {
+      "file": "File:Philips AVENT Digital Bottle Warmer (2019) 02.jpg"
+     }
+    ]
+   }
+  ]
+ },
+ "kids-tableware-set": {
+  "display": "Kids Tableware Set",
+  "colors": [
+   {
+    "name": "Terracotta",
+    "file": "pexels:7123098",
+    "views": [
+     {
+      "file": "pexels:7123557"
+     }
+    ]
+   }
+  ]
+ },
+ "silicone-suction-divided-plate": {
+  "display": "Silicone Suction Divided Plate",
+  "colors": [
+   {
+    "name": "Mint",
+    "file": "pexels:4880969",
+    "views": [
+     {
+      "file": "pexels:4880968"
+     }
+    ]
+   }
+  ]
+ },
+ "smart-soothe-bedside-bassinet": {
+  "display": "Smart Soothe Bedside Bassinet",
+  "colors": [
+   {
+    "name": "White & Oak",
+    "file": "pexels:3875087",
+    "views": [
+     {
+      "file": "pexels:3875085"
+     }
+    ]
+   }
+  ]
+ },
+ "slatted-wooden-crib": {
+  "display": "Slatted Wooden Crib",
+  "colors": [
+   {
+    "name": "Natural Oak",
+    "file": "pexels:7028060",
+    "views": [
+     {
+      "file": "pexels:7028062"
+     }
+    ]
+   }
+  ]
+ },
+ "isofix-high-back-booster-seat": {
+  "display": "ISOFIX High-Back Booster Seat",
+  "colors": [
+   {
+    "name": "Charcoal",
+    "file": "pexels:7708639"
+   }
+  ]
+ },
+ "ultra-compact-travel-stroller": {
+  "display": "Ultra-Compact Travel Stroller",
+  "colors": [
+   {
+    "name": "Silver Grey",
+    "file": "pexels:5224348",
+    "views": [
+     {
+      "file": "pexels:5224351"
+     }
+    ]
+   },
+   {
+    "name": "Midnight Black",
+    "file": "pexels:2815695",
+    "views": [
+     {
+      "file": "pexels:2815694"
+     }
+    ]
+   }
+  ]
+ },
+ "carrycot-pram-travel-system": {
+  "display": "Carrycot Pram Travel System",
+  "colors": [
+   {
+    "name": "Heather Grey",
+    "file": "pexels:6849516",
+    "views": [
+     {
+      "file": "pexels:6849517"
+     }
+    ]
+   }
+  ]
+ },
+ "convertible-high-chair": {
+  "display": "Convertible High Chair",
+  "colors": [
+   {
+    "name": "White & Walnut",
+    "file": "pexels:26337025",
+    "views": [
+     {
+      "file": "pexels:26337034"
+     }
+    ]
+   }
+  ]
+ },
+ "soft-structured-baby-carrier": {
+  "display": "Soft Structured Baby Carrier",
+  "colors": [
+   {
+    "name": "Camel",
+    "file": "pexels:701014"
+   }
+  ]
+ },
+ "rainbow-stacking-cups": {
+  "display": "Rainbow Stacking Cups",
+  "colors": [
+   {
+    "name": "Rainbow",
+    "file": "pexels:3771690",
+    "views": [
+     {
+      "file": "pexels:3771693"
+     }
+    ]
+   }
+  ]
+ },
+ "textured-sensory-ball": {
+  "display": "Textured Sensory Ball",
+  "colors": [
+   {
+    "name": "Multicolour",
+    "file": "pexels:7499580"
+   }
+  ]
+ },
+ "rubber-duck-bath-pals": {
+  "display": "Rubber Duck Bath Pals",
+  "colors": [
+   {
+    "name": "Classic Yellow",
+    "file": "pexels:5337588",
+    "views": [
+     {
+      "file": "pexels:5337590"
+     }
+    ]
+   }
+  ]
+ },
+ "hooded-kids-raincoat": {
+  "display": "Hooded Kids Raincoat",
+  "colors": [
+   {
+    "name": "Sunshine Yellow",
+    "file": "pexels:32817694",
+    "views": [
+     {
+      "file": "pexels:32817693"
+     }
+    ]
+   },
+   {
+    "name": "Royal Blue",
+    "file": "pexels:3036397"
+   }
+  ]
+ },
+ "teddy-ribbed-pyjama-set": {
+  "display": "Teddy Ribbed Pyjama Set",
+  "colors": [
+   {
+    "name": "Sage",
+    "file": "pexels:18329739",
+    "views": [
+     {
+      "file": "pexels:18329740"
+     }
+    ]
+   },
+   {
+    "name": "Blush Pink",
+    "file": "pexels:18329736",
+    "views": [
+     {
+      "file": "pexels:18329738"
+     }
+    ]
+   },
+   {
+    "name": "Sky Blue",
+    "file": "pexels:18329735",
+    "views": [
+     {
+      "file": "pexels:18329744"
+     }
+    ]
+   }
+  ]
+ },
+ "first-walker-high-tops": {
+  "display": "First Walker High-Tops",
+  "colors": [
+   {
+    "name": "Dove Grey",
+    "file": "pexels:3565860"
+   }
+  ]
+ },
+ "wide-brim-straw-sun-hat": {
+  "display": "Wide-Brim Straw Sun Hat",
+  "colors": [
+   {
+    "name": "Natural Straw",
+    "file": "pexels:7863495",
+    "views": [
+     {
+      "file": "pexels:7863497"
+     }
+    ]
+   }
+  ]
+ },
+ "chunky-knit-jumper": {
+  "display": "Chunky Knit Jumper",
+  "colors": [
+   {
+    "name": "Mustard",
+    "file": "pexels:3845494"
+   }
+  ]
+ },
+ "wooden-railway-set": {
+  "display": "Wooden Railway Set",
+  "colors": [
+   {
+    "name": "Natural",
+    "file": "pexels:15250000"
+   }
+  ]
+ },
+ "duck-night-light-and-soother": {
+  "display": "Duck Night Light & Soother",
+  "colors": [
+   {
+    "name": "Warm Glow",
+    "file": "pexels:31888425"
+   }
+  ]
+ },
+ "wooden-baby-play-gym-and-mat": {
+  "display": "Wooden Baby Play Gym & Mat",
+  "colors": [
+   {
+    "name": "Natural",
+    "file": "pexels:3875216",
+    "views": [
+     {
+      "file": "pexels:3875217"
+     }
+    ]
+   }
+  ]
+ },
+ "chunky-crayon-set-12": {
+  "display": "Chunky Crayon Set (12)",
+  "colors": [
+   {
+    "name": "Bright",
+    "file": "pexels:157526"
+   }
+  ]
+ }
+}

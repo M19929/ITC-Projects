@@ -1,0 +1,148 @@
+﻿
+@model LittleNest.Commerce.BLL.DTOs.ProductDto
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Product Details</h2>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to Products
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4 class="mb-3">@Model.ProductName</h4>
+
+            <hr />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Product ID:</strong> @Model.ProductId</p>
+                    <p><strong>Category:</strong> @(Model.CategoryName ?? "N/A")</p>
+                    <p><strong>Seller ID:</strong> @Model.SellerId</p>
+                    <p><strong>SKU:</strong> @(Model.Sku ?? "N/A")</p>
+                    <p><strong>Price:</strong> EGP @Model.Price.ToString("N2")</p>
+                </div>
+
+                <div class="col-md-6">
+                    <p><strong>Stock:</strong> @Model.StockQuantity</p>
+                    <p><strong>Minimum Age:</strong> @(Model.MinAgeMonths?.ToString() ?? "N/A") months</p>
+                    <p><strong>Maximum Age:</strong> @(Model.MaxAgeMonths?.ToString() ?? "N/A") months</p>
+                    <p>
+                        <strong>Status:</strong>
+                        @(Model.IsActive ? "Active" : "Inactive")
+                    </p>
+                </div>
+            </div>
+
+            <hr />
+
+            <h5>Description</h5>
+            <p>@(Model.Description ?? "No description available.")</p>
+
+            <hr />
+
+            <h5>Product Images</h5>
+
+            @if (Model.ImageUrls != null && Model.ImageUrls.Any())
+            {
+                <div class="row">
+                    @foreach (var image in Model.ImageUrls)
+                    {
+                        <div class="col-md-3 mb-3">
+                            <img src="@image"
+                                 alt="@Model.ProductName"
+                                 class="img-fluid rounded border"
+                                 width="400" height="180" loading="lazy" decoding="async"
+                                 style="height:180px; width:100%; object-fit:cover;" />
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No images available.</p>
+            }
+
+            <hr />
+
+            <h5>Product Catalog Management</h5>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                <a asp-controller="ProductCatalog"
+                   asp-action="Materials"
+                   asp-route-id="@Model.ProductId"
+                   class="btn btn-outline-primary">
+                    <i class="bi bi-layers"></i>
+                    Manage Materials
+                </a>
+
+                <a asp-controller="ProductCatalog"
+                   asp-action="AgeGroups"
+                   asp-route-id="@Model.ProductId"
+                   class="btn btn-outline-success">
+                    <i class="bi bi-people"></i>
+                    Manage Age Groups
+                </a>
+
+            </div>
+
+            <hr />
+
+            <h5 class="mb-3">Add to Cart</h5>
+
+            @if (Model.IsActive && Model.StockQuantity > 0)
+            {
+                <form asp-controller="Cart"
+                      asp-action="Add"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="ProductId"
+                           value="@Model.ProductId" />
+
+                    @* Temporary UserId for local testing *@
+                    <input type="hidden"
+                           name="UserId"
+                           value="1" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+
+                        <input type="number"
+                               name="Quantity"
+                               value="1"
+                               min="1"
+                               max="@Model.StockQuantity"
+                               class="form-control"
+                               style="max-width:120px;"
+                               required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Add to Cart
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <button class="btn btn-secondary" disabled>
+                    Out of Stock
+                </button>
+            }
+
+        </div>
+    </div>
+
+</div>

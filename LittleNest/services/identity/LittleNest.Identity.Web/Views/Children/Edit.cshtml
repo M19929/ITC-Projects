@@ -1,0 +1,20 @@
+@model ChildProfileViewModel
+@{
+    ViewData["Title"] = "Edit child";
+}
+
+<h1>Edit child</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.ChildID" method="post" class="col-lg-6">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ChildID" />
+
+    <partial name="_ChildForm" model="Model" />
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-link" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

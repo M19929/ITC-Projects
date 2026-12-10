@@ -1,0 +1,107 @@
+
+@model LittleNest.Commerce.BLL.DTOs.PaymentDto
+
+@{
+    ViewData["Title"] = "Payment Details";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Payment Details #@Model.PaymentId</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4">Payment ID</dt>
+                <dd class="col-sm-8">@Model.PaymentId</dd>
+
+                <dt class="col-sm-4">Order ID</dt>
+                <dd class="col-sm-8">@Model.OrderId</dd>
+
+                <dt class="col-sm-4">Amount</dt>
+                <dd class="col-sm-8">EGP @Model.Amount.ToString("N2")</dd>
+
+                <dt class="col-sm-4">Payment Method</dt>
+                <dd class="col-sm-8">@Model.PaymentMethod</dd>
+
+                <dt class="col-sm-4">Current Status</dt>
+                <dd class="col-sm-8">@Model.PaymentStatus</dd>
+
+                <dt class="col-sm-4">Transaction Reference</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.TransactionReference)
+                        ? "Not available"
+                        : Model.TransactionReference)
+                </dd>
+
+                <dt class="col-sm-4">Payment Date</dt>
+                <dd class="col-sm-8">
+                    @(Model.PaymentDate?.ToString("yyyy-MM-dd HH:mm") ?? "Not paid yet")
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h4>Update Payment Status</h4>
+
+            <form asp-action="UpdateStatus" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="paymentId" value="@Model.PaymentId" />
+                <input type="hidden" name="orderId" value="@Model.OrderId" />
+
+                <div class="mb-3">
+                    <label for="paymentStatus" class="form-label">
+                        New Status
+                    </label>
+
+                    <select name="paymentStatus"
+                            id="paymentStatus"
+                            class="form-select"
+                            required>
+                        <option value="Pending"
+                                selected="@(Model.PaymentStatus == "Pending")">
+                            Pending
+                        </option>
+                        <option value="Paid"
+                                selected="@(Model.PaymentStatus == "Paid")">
+                            Paid
+                        </option>
+                        <option value="Failed"
+                                selected="@(Model.PaymentStatus == "Failed")">
+                            Failed
+                        </option>
+                        <option value="Refunded"
+                                selected="@(Model.PaymentStatus == "Refunded")">
+                            Refunded
+                        </option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="transactionReference" class="form-label">
+                        Transaction Reference
+                    </label>
+
+                    <input type="text"
+                           name="transactionReference"
+                           id="transactionReference"
+                           value="@Model.TransactionReference"
+                           class="form-control"
+                           maxlength="255" />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Update Status
+                </button>
+
+                <a asp-action="Index"
+                   asp-route-orderId="@Model.OrderId"
+                   class="btn btn-secondary">
+                    Back to Payments
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

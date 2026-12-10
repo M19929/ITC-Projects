@@ -1,0 +1,38 @@
+@model SellerStatusDto?
+@{
+    ViewData["Title"] = "Seller";
+}
+
+<h1>Seller</h1>
+
+@if (Model == null)
+{
+    <p>You have not applied to sell on LittleNest.</p>
+    @if (!User.IsInRole("Admin"))
+    {
+        <a class="btn btn-primary" asp-action="Apply">Apply to sell</a>
+    }
+}
+else
+{
+    <dl class="row col-lg-8">
+        <dt class="col-sm-3">Store</dt>
+        <dd class="col-sm-9">@Model.StoreName</dd>
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.StoreDescription) ? "—" : Model.StoreDescription)</dd>
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">@Model.ApprovalStatus</dd>
+        <dt class="col-sm-3">Account role</dt>
+        <dd class="col-sm-9">@Model.Role</dd>
+    </dl>
+
+    @if (Model.ApprovalStatus == ApprovalStatus.Approved && User.HasClaim("SellerApproved", "true"))
+    {
+        <a class="btn btn-primary" asp-action="Store">Edit store profile</a>
+    }
+    else if (Model.ApprovalStatus != ApprovalStatus.Approved && !User.IsInRole("Admin"))
+    {
+        <p>Your account stays a customer until an admin approves the application.</p>
+        <a class="btn btn-primary" asp-action="Apply">Update application</a>
+    }
+}

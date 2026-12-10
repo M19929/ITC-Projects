@@ -1,0 +1,126 @@
+﻿@model List<LittleNest.Commerce.BLL.DTOs.ProductDto>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Products Management</h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            Add New Product
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            No products found.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>@product.ProductId</td>
+
+                            <td>@product.ProductName</td>
+
+                            <td>
+                                @(product.CategoryName ?? "N/A")
+                            </td>
+
+                            <td>
+                                EGP @product.Price.ToString("N2")
+                            </td>
+
+                            <td>@product.StockQuantity</td>
+
+                            <td>
+                                @if (product.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@product.ProductId"
+                                   class="btn btn-sm btn-primary">
+                                    Details
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@product.ProductId"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+                                <a asp-controller="ProductImages"
+                                   asp-action="Index"
+                                   asp-route-id="@product.ProductId"
+                                   class="btn btn-sm btn-info">
+                                    Images
+                                </a>
+                                @if (product.IsActive)
+                                {
+                                    <form asp-action="Deactivate"
+                                          asp-route-id="@product.ProductId"
+                                          method="post"
+                                          class="d-inline">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Are you sure you want to deactivate this product?');">
+                                            Deactivate
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

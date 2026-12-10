@@ -1,0 +1,2161 @@
+{
+  "generatedFrom": "frontend/src/data",
+  "sellers": [
+    {
+      "key": "tinythreads-boutique",
+      "storeName": "TinyThreads Boutique",
+      "location": "Cairo",
+      "description": "TinyThreads Boutique, Cairo. Verified LittleNest seller."
+    },
+    {
+      "key": "purecare-baby",
+      "storeName": "PureCare Baby",
+      "location": "Giza",
+      "description": "PureCare Baby, Giza. Verified LittleNest seller."
+    },
+    {
+      "key": "nest-and-nook",
+      "storeName": "Nest & Nook",
+      "location": "Mansoura",
+      "description": "Nest & Nook, Mansoura. Verified LittleNest seller."
+    },
+    {
+      "key": "little-steps-co",
+      "storeName": "Little Steps Co.",
+      "location": "Tanta",
+      "description": "Little Steps Co., Tanta. Verified LittleNest seller."
+    },
+    {
+      "key": "smartplay-toys",
+      "storeName": "SmartPlay Toys",
+      "location": "Alexandria",
+      "description": "SmartPlay Toys, Alexandria. Verified LittleNest seller."
+    },
+    {
+      "key": "roam-kids-gear",
+      "storeName": "Roam Kids Gear",
+      "location": "Cairo",
+      "description": "Roam Kids Gear, Cairo. Verified LittleNest seller."
+    }
+  ],
+  "products": [
+    {
+      "sku": "LN-001",
+      "name": "Striped Cotton Baby Bodysuit",
+      "description": "Short-sleeve envelope-neck bodysuit with poppers at the base.\n\nA soft, breathable cotton bodysuit with an envelope neckline that slips easily over little heads and three poppers at the base for quick nappy changes.",
+      "price": 199,
+      "stock": 40,
+      "category": "Clothing",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/striped-cotton-baby-bodysuit/rainbow-stripe-photo.jpg",
+        "frontend/public/images/products/striped-cotton-baby-bodysuit/sky-blue-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Soft and easy to change",
+          "comment": "The envelope neck makes dressing a wriggly baby so much easier. Still soft after many washes."
+        },
+        {
+          "rating": 4,
+          "title": "Runs slightly long",
+          "comment": "Lovely cotton. Sized down for a newborn and it fit well within a few weeks."
+        }
+      ]
+    },
+    {
+      "sku": "LN-002",
+      "name": "Babygrow & Striped Hat Set",
+      "description": "Footed cotton babygrow with a matching striped knit hat.\n\nA cosy all-in-one babygrow with covered feet and a front popper line, paired with a soft striped hat that keeps tiny heads warm on outings.",
+      "price": 349,
+      "stock": 14,
+      "category": "Clothing",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 9,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 95
+        },
+        {
+          "name": "Elastane",
+          "percent": 5
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/babygrow-and-striped-hat-set/oatmeal-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Perfect coming-home outfit",
+          "comment": "The hat matches beautifully and the covered feet mean no lost socks."
+        },
+        {
+          "rating": 5,
+          "title": "So cosy",
+          "comment": "Thick enough for cool evenings, and the poppers line up easily."
+        }
+      ]
+    },
+    {
+      "sku": "LN-003",
+      "name": "Glass Baby Bottle (240 ml)",
+      "description": "Borosilicate glass bottle with a vented slow-flow teat.\n\nA heat-resistant borosilicate glass bottle with clear ml/oz markings and a vented silicone teat that reduces swallowed air during feeds.",
+      "price": 249,
+      "stock": 30,
+      "category": "Feeding",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Borosilicate Glass",
+          "percent": 70
+        },
+        {
+          "name": "Silicone",
+          "percent": 30
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/glass-baby-bottle-240-ml/clear-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Glass feels safer",
+          "comment": "Easy to read markings and no plastic smell. The vented teat helped with gas."
+        },
+        {
+          "rating": 4,
+          "title": "Great bottle",
+          "comment": "A bit heavier than plastic, but easy to clean and worth it."
+        }
+      ]
+    },
+    {
+      "sku": "LN-004",
+      "name": "Orthodontic Pacifier",
+      "description": "Symmetrical silicone soother with a ventilated shield.\n\nA one-piece orthodontic pacifier with a flattened silicone teat that supports natural palate development and a curved, ventilated shield that sits comfortably on the face.",
+      "price": 129,
+      "stock": 40,
+      "category": "Baby Care",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 6,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Silicone",
+          "percent": 70
+        },
+        {
+          "name": "Polypropylene",
+          "percent": 30
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/orthodontic-pacifier/sky-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "He finally settles",
+          "comment": "The only pacifier he doesn't spit out. The shield doesn't leave marks."
+        },
+        {
+          "rating": 4,
+          "title": "Good shape",
+          "comment": "Sterilises well. I'd buy a two-pack next time."
+        }
+      ]
+    },
+    {
+      "sku": "LN-005",
+      "name": "Waterproof Feeding Bib",
+      "description": "Wipe-clean printed bib with a crumb-catcher pocket.\n\nA soft, waterproof bib with a deep pocket that catches spills before they reach clothes. Adjustable neck closure, and it wipes clean in seconds.",
+      "price": 149,
+      "stock": 25,
+      "category": "Feeding",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 36,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polyester (PU-coated)",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/waterproof-feeding-bib/print-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Pocket catches everything",
+          "comment": "Saves an outfit every meal. Wipes clean in seconds."
+        },
+        {
+          "rating": 4,
+          "title": "Cheerful print",
+          "comment": "Neck closure is easy to adjust as she grows."
+        }
+      ]
+    },
+    {
+      "sku": "LN-006",
+      "name": "Cellular Baby Blanket",
+      "description": "Breathable open-weave blanket for cots and prams.\n\nA soft cellular blanket whose open weave traps warmth while letting air circulate, which midwives recommend for safe layering. Finished with a satin-trim edge.",
+      "price": 399,
+      "stock": 16,
+      "category": "Nursery & Sleep",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Acrylic",
+          "percent": 100
+        }
+      ],
+      "seller": "nest-and-nook",
+      "images": [
+        "frontend/public/images/products/cellular-baby-blanket/duck-egg-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Midwife recommended",
+          "comment": "Breathable and warm. Perfect for the pram on breezy days."
+        },
+        {
+          "rating": 5,
+          "title": "Washes beautifully",
+          "comment": "No pilling after a dozen washes."
+        }
+      ]
+    },
+    {
+      "sku": "LN-007",
+      "name": "Knitted Baby Booties",
+      "description": "Hand-finished knitted booties that stay on wriggly feet.\n\nSoft hand-finished knitted booties with a snug ankle so they stay on through kicks and car-seat transfers. Gentle on new skin, with no hard soles.",
+      "price": 179,
+      "stock": 21,
+      "category": "Shoes",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton yarn",
+          "percent": 100
+        }
+      ],
+      "seller": "little-steps-co",
+      "images": [
+        "frontend/public/images/products/knitted-baby-booties/bubblegum-pink-photo.jpg",
+        "frontend/public/images/products/knitted-baby-booties/buttercup-yellow-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "They actually stay on",
+          "comment": "Snug ankles, so no lost booties at the market."
+        },
+        {
+          "rating": 4,
+          "title": "Very cute",
+          "comment": "The yellow pair is softer than expected."
+        }
+      ]
+    },
+    {
+      "sku": "LN-008",
+      "name": "Rainbow Teether Ring",
+      "description": "Chunky multi-texture ring for sore gums and small hands.\n\nA colourful teether ring with bumpy, ridged and smooth sections to soothe different parts of the gums. It's light and easy for small hands to grip and pass between them.",
+      "price": 149,
+      "stock": 28,
+      "category": "Baby Care",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free plastic",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/rainbow-teether-ring/rainbow-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Teething lifesaver",
+          "comment": "Chilled in the fridge, it calms her gums within minutes."
+        },
+        {
+          "rating": 5,
+          "title": "Easy to hold",
+          "comment": "The bumps keep him busy, and it's light enough for tiny hands."
+        }
+      ]
+    },
+    {
+      "sku": "LN-009",
+      "name": "Bead Rattle Wand",
+      "description": "Clear tube of tumbling beads with grippy ends.\n\nA rattle wand filled with sealed, tumbling coloured beads. Babies see cause and effect as they shake it, and the textured ends double as teething nubs.",
+      "price": 169,
+      "stock": 20,
+      "category": "Educational Toys",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 18,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free plastic",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/bead-rattle-wand/bright-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Mesmerising",
+          "comment": "He watches the beads tumble for ages and the ends are great for chewing."
+        },
+        {
+          "rating": 4,
+          "title": "Sturdy",
+          "comment": "Survived plenty of drops on tiles."
+        }
+      ]
+    },
+    {
+      "sku": "LN-010",
+      "name": "Crochet Baby Beanie",
+      "description": "Stretchy hand-crocheted hat for chilly days.\n\nA soft, stretchy crochet beanie that grows with your baby through the first year. The dense stitch keeps out breezes while staying breathable.",
+      "price": 149,
+      "stock": 34,
+      "category": "Clothing",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Acrylic yarn",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/crochet-baby-beanie/cobalt-blue-photo.jpg",
+        "frontend/public/images/products/crochet-baby-beanie/rose-photo.jpg",
+        "frontend/public/images/products/crochet-baby-beanie/mustard-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Stretchy and warm",
+          "comment": "Fits now with room to grow. The blue is really vivid."
+        },
+        {
+          "rating": 4,
+          "title": "Nice crochet",
+          "comment": "Dense stitch keeps the wind out."
+        }
+      ]
+    },
+    {
+      "sku": "LN-011",
+      "name": "Lion Roar Toddler Tee",
+      "description": "Bold printed cotton tee with contrast ringer trims.\n\nA playful short-sleeve tee with a soft-touch print and contrast ringer trims at the neck and sleeves. Shoulder poppers make it easy to pull over bigger heads.",
+      "price": 229,
+      "stock": 53,
+      "category": "Clothing",
+      "minAgeMonths": 18,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/lion-roar-toddler-tee/sunset-orange-photo.jpg",
+        "frontend/public/images/products/lion-roar-toddler-tee/ocean-blue-photo.jpg",
+        "frontend/public/images/products/lion-roar-toddler-tee/leaf-green-photo.jpg",
+        "frontend/public/images/products/lion-roar-toddler-tee/sunset-orange-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "He loves the print",
+          "comment": "Bright colour, soft fabric and the poppers help with his big head!"
+        },
+        {
+          "rating": 4,
+          "title": "Fun tee",
+          "comment": "Print still crisp after washing inside out."
+        }
+      ]
+    },
+    {
+      "sku": "LN-012",
+      "name": "Toddler Tee & Shorts Set (4 pcs)",
+      "description": "Two printed tees and two check shorts for mix-and-match days.\n\nA four-piece summer set: two printed cotton tees and two pairs of soft check shorts with elastic waists, so every combination works together.",
+      "price": 599,
+      "stock": 13,
+      "category": "Clothing",
+      "minAgeMonths": 18,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/toddler-tee-and-shorts-set-4-pcs/mixed-prints-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Great value",
+          "comment": "Four pieces that all match. Perfect for nursery."
+        },
+        {
+          "rating": 4,
+          "title": "Comfortable",
+          "comment": "Elastic waists are soft and not too tight."
+        }
+      ]
+    },
+    {
+      "sku": "LN-013",
+      "name": "Waterproof Rain Suit",
+      "description": "One-piece puddle suit with taped seams and elastic cuffs.\n\nA fully waterproof one-piece rain suit with taped seams, a fixed hood and elastic cuffs and ankles that seal out splashes. Breathable lining for active play.",
+      "price": 649,
+      "stock": 27,
+      "category": "Clothing",
+      "minAgeMonths": 12,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polyester (PU-coated)",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/waterproof-rain-suit/lagoon-teal-photo.jpg",
+        "frontend/public/images/products/waterproof-rain-suit/sunshine-yellow-photo.jpg",
+        "frontend/public/images/products/waterproof-rain-suit/coral-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Puddle-proof",
+          "comment": "Completely dry underneath after a very wet park trip."
+        },
+        {
+          "rating": 5,
+          "title": "Easy to put on",
+          "comment": "Elastic cuffs keep boots and gloves sealed."
+        }
+      ]
+    },
+    {
+      "sku": "LN-014",
+      "name": "Rainbow Tulle Party Dress",
+      "description": "Tiered pastel tulle skirt with a satin bodice.\n\nA special-occasion dress with tiers of soft pastel tulle and a satin bodice lined in cotton, so it feels as good as it looks.",
+      "price": 749,
+      "stock": 10,
+      "category": "Clothing",
+      "minAgeMonths": 12,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polyester tulle",
+          "percent": 60
+        },
+        {
+          "name": "Cotton lining",
+          "percent": 40
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/rainbow-tulle-party-dress/pastel-rainbow-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Absolutely stunning",
+          "comment": "She twirled all evening and the lining stopped any itching."
+        },
+        {
+          "rating": 5,
+          "title": "Party favourite",
+          "comment": "The pastel tiers look even prettier in person."
+        }
+      ]
+    },
+    {
+      "sku": "LN-015",
+      "name": "Flower Mary Jane Shoes",
+      "description": "Leather Mary Janes with a flower trim and easy strap.\n\nSoft leather Mary Janes with a stitched flower trim, a cushioned insole and a hook-and-loop strap that little ones can open themselves.",
+      "price": 549,
+      "stock": 18,
+      "category": "Shoes",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 60,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Leather",
+          "percent": 80
+        },
+        {
+          "name": "Rubber sole",
+          "percent": 20
+        }
+      ],
+      "seller": "little-steps-co",
+      "images": [
+        "frontend/public/images/products/flower-mary-jane-shoes/cherry-red-photo.jpg",
+        "frontend/public/images/products/flower-mary-jane-shoes/navy-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Beautiful and practical",
+          "comment": "She can do the strap herself. The flowers are well stitched."
+        },
+        {
+          "rating": 4,
+          "title": "Comfy from day one",
+          "comment": "No rubbing at all; runs true to size."
+        }
+      ]
+    },
+    {
+      "sku": "LN-016",
+      "name": "Wooden Shape Sorter",
+      "description": "Lift-lid sorting box with chunky painted shapes.\n\nA solid wooden sorting box with a sliding lid and chunky painted shapes. Toddlers practise matching, rotation and fine-motor control, and see that hidden objects still exist.",
+      "price": 399,
+      "stock": 18,
+      "category": "Educational Toys",
+      "minAgeMonths": 18,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Solid wood",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/wooden-shape-sorter/natural-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Perfect first puzzle",
+          "comment": "The chunky shapes are easy to grip and the lid slides nicely."
+        },
+        {
+          "rating": 5,
+          "title": "Solid wood",
+          "comment": "Feels like it will last for siblings too."
+        }
+      ]
+    },
+    {
+      "sku": "LN-017",
+      "name": "Interlocking Building Cubes",
+      "description": "Chunky stud-top cubes for first building projects.\n\nChunky interlocking cubes in bright colours, sized for toddler hands. They click together firmly enough to build towers, but come apart easily for little fingers.",
+      "price": 449,
+      "stock": 22,
+      "category": "Educational Toys",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 72,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free plastic",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/interlocking-building-cubes/classic-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Easy for small hands",
+          "comment": "Big enough that he can push them together himself."
+        },
+        {
+          "rating": 4,
+          "title": "Bright colours",
+          "comment": "Great for colour games before building."
+        }
+      ]
+    },
+    {
+      "sku": "LN-018",
+      "name": "Toddler Straw Sippy Cup",
+      "description": "Weighted-straw cup with easy-grip handles.\n\nA spill-resistant straw cup with a weighted straw that follows the liquid, so toddlers can drink at any angle. Removable handles for when they're ready to go without.",
+      "price": 179,
+      "stock": 26,
+      "category": "Feeding",
+      "minAgeMonths": 9,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Tritan (BPA-free)",
+          "percent": 80
+        },
+        {
+          "name": "Silicone",
+          "percent": 20
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/toddler-straw-sippy-cup/sunny-photo.jpg",
+        "frontend/public/images/products/toddler-straw-sippy-cup/sunny-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "No spills",
+          "comment": "The weighted straw works even when she tips it right back."
+        },
+        {
+          "rating": 4,
+          "title": "Easy transition",
+          "comment": "Moved off the bottle within a week."
+        }
+      ]
+    },
+    {
+      "sku": "LN-019",
+      "name": "Everyday Cotton Tee",
+      "description": "Classic crew-neck tee in heavyweight cotton.\n\nA wardrobe-staple crew-neck tee in heavyweight combed cotton that keeps its shape wash after wash. Taped neck seam for comfort.",
+      "price": 199,
+      "stock": 64,
+      "category": "Clothing",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Combed Cotton",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/everyday-cotton-tee/navy-photo.jpg",
+        "frontend/public/images/products/everyday-cotton-tee/white-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Holds its shape",
+          "comment": "Thick cotton, doesn't twist after washing. Bought both colours."
+        },
+        {
+          "rating": 4,
+          "title": "Good basic",
+          "comment": "The white stays bright with a cold wash."
+        }
+      ]
+    },
+    {
+      "sku": "LN-020",
+      "name": "Cotton Cargo Shorts",
+      "description": "Pull-on cargo shorts with roomy pockets.\n\nLightweight cotton cargo shorts with an elastic drawcord waist and roomy side pockets, so treasures from the park have somewhere to go.",
+      "price": 279,
+      "stock": 33,
+      "category": "Clothing",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/cotton-cargo-shorts/khaki-photo.jpg",
+        "frontend/public/images/products/cotton-cargo-shorts/olive-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Pockets are a hit",
+          "comment": "He fills them with rocks and leaves; still holding up."
+        },
+        {
+          "rating": 4,
+          "title": "Comfy fit",
+          "comment": "Drawcord waist means no belt needed."
+        }
+      ]
+    },
+    {
+      "sku": "LN-021",
+      "name": "Pullover Hoodie",
+      "description": "Brushed-fleece hoodie with a kangaroo pocket.\n\nA soft brushed-fleece hoodie with a lined hood, kangaroo pocket and ribbed cuffs. Warm enough for cool mornings and roomy enough to layer.",
+      "price": 449,
+      "stock": 38,
+      "category": "Clothing",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 80
+        },
+        {
+          "name": "Polyester",
+          "percent": 20
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/pullover-hoodie/berry-red-photo.jpg",
+        "frontend/public/images/products/pullover-hoodie/forest-green-photo.jpg",
+        "frontend/public/images/products/pullover-hoodie/royal-blue-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Warm and soft",
+          "comment": "Brushed inside, and no drawcords is reassuring for school."
+        },
+        {
+          "rating": 5,
+          "title": "Great colour",
+          "comment": "The red is rich and hasn't faded."
+        }
+      ]
+    },
+    {
+      "sku": "LN-022",
+      "name": "Crew Neck Sweatshirt",
+      "description": "Relaxed fleece-back sweatshirt for everyday layering.\n\nA relaxed crew-neck sweatshirt with a soft fleece back, dropped shoulders and ribbed hem. Goes with everything from joggers to school uniform.",
+      "price": 379,
+      "stock": 35,
+      "category": "Clothing",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 70
+        },
+        {
+          "name": "Polyester",
+          "percent": 30
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/crew-neck-sweatshirt/heather-grey-photo.jpg",
+        "frontend/public/images/products/crew-neck-sweatshirt/ice-blue-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Everyday favourite",
+          "comment": "Relaxed fit she loves; wears it over everything."
+        },
+        {
+          "rating": 4,
+          "title": "Soft fleece back",
+          "comment": "Slightly roomy, which is perfect for layering."
+        }
+      ]
+    },
+    {
+      "sku": "LN-023",
+      "name": "Fleece Joggers",
+      "description": "Soft tapered joggers with an elastic waist and cuffs.\n\nSoft fleece-back joggers with a comfy elastic waist, side pockets and ribbed ankle cuffs. Made for PE days, lazy weekends and everything between.",
+      "price": 329,
+      "stock": 49,
+      "category": "Clothing",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 70
+        },
+        {
+          "name": "Polyester",
+          "percent": 30
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/fleece-joggers/heather-grey-photo.jpg",
+        "frontend/public/images/products/fleece-joggers/oat-photo.jpg",
+        "frontend/public/images/products/fleece-joggers/slate-blue-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "PE day essential",
+          "comment": "Soft, stretchy and the cuffs stay put."
+        },
+        {
+          "rating": 4,
+          "title": "Nice colours",
+          "comment": "The oat colour hides grass stains surprisingly well."
+        }
+      ]
+    },
+    {
+      "sku": "LN-024",
+      "name": "Lightweight Running Sneakers",
+      "description": "Breathable knit-mesh trainers with a cushioned sole.\n\nLightweight sneakers with a breathable mesh upper, a cushioned midsole for running and jumping, and a grippy rubber outsole for the playground.",
+      "price": 799,
+      "stock": 17,
+      "category": "Shoes",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Recycled mesh",
+          "percent": 70
+        },
+        {
+          "name": "Rubber",
+          "percent": 30
+        }
+      ],
+      "seller": "little-steps-co",
+      "images": [
+        "frontend/public/images/products/lightweight-running-sneakers/navy-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Light and grippy",
+          "comment": "Great for running at break time."
+        },
+        {
+          "rating": 4,
+          "title": "Comfortable",
+          "comment": "Breathable mesh keeps feet cool."
+        }
+      ]
+    },
+    {
+      "sku": "LN-025",
+      "name": "Printed School Backpack",
+      "description": "Bold graphic backpack with padded straps.\n\nA roomy school backpack with a bold graphic front, padded adjustable straps, a front organiser pocket and a sturdy grab handle.",
+      "price": 549,
+      "stock": 14,
+      "category": "School Supplies",
+      "minAgeMonths": 60,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polyester",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/printed-school-backpack/top-dog-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "He loves the design",
+          "comment": "Fits all his folders and the straps are well padded."
+        },
+        {
+          "rating": 4,
+          "title": "Sturdy",
+          "comment": "Zips are smooth and strong."
+        }
+      ]
+    },
+    {
+      "sku": "LN-026",
+      "name": "Wide-Mouth Water Bottle (1 L)",
+      "description": "Leak-proof Tritan bottle with a tethered lid.\n\nA tough, leak-proof Tritan bottle with a wide mouth for ice cubes and easy cleaning, volume markings and a tethered screw lid that won't get lost.",
+      "price": 229,
+      "stock": 50,
+      "category": "Feeding",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 144,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Tritan (BPA-free)",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/wide-mouth-water-bottle-1-l/tangerine-photo.jpg",
+        "frontend/public/images/products/wide-mouth-water-bottle-1-l/ocean-blue-photo.jpg",
+        "frontend/public/images/products/wide-mouth-water-bottle-1-l/lime-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Truly leak-proof",
+          "comment": "Thrown in the school bag every day, never leaked."
+        },
+        {
+          "rating": 5,
+          "title": "Easy to clean",
+          "comment": "Wide mouth means ice cubes go straight in."
+        }
+      ]
+    },
+    {
+      "sku": "LN-027",
+      "name": "Lunch Bag & Snack Box Set",
+      "description": "Insulated printed lunch bag with a leak-proof snack box.\n\nAn insulated, wipe-clean lunch bag with a fun graffiti print, packed with a clip-lid snack box that keeps nuts, fruit and crackers fresh until break.",
+      "price": 349,
+      "stock": 15,
+      "category": "Feeding",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 144,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polyester (insulated)",
+          "percent": 70
+        },
+        {
+          "name": "Polypropylene box",
+          "percent": 30
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/lunch-bag-and-snack-box-set/graffiti-print-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Snacks stay fresh",
+          "comment": "The clip lid is tight and the bag keeps things cool."
+        },
+        {
+          "rating": 4,
+          "title": "Fun print",
+          "comment": "He loves the colours; wipes clean easily."
+        }
+      ]
+    },
+    {
+      "sku": "LN-028",
+      "name": "Junior Chemistry Lab",
+      "description": "Thirty guided experiments with real lab tools.\n\nA complete starter lab with test tubes, pipettes, measuring spoons and safe reagents, plus an illustrated guide to 30 colourful experiments.",
+      "price": 899,
+      "stock": 12,
+      "category": "Educational Toys",
+      "minAgeMonths": 96,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": true,
+      "materials": [
+        {
+          "name": "Plastic & glass tools",
+          "percent": 80
+        },
+        {
+          "name": "Card guide",
+          "percent": 20
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/junior-chemistry-lab/standard-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Weekend science club",
+          "comment": "Clear instructions and real tools. The colour-change experiment was the highlight."
+        },
+        {
+          "rating": 4,
+          "title": "Needs an adult",
+          "comment": "Some experiments need supervision, as stated. Great value."
+        }
+      ]
+    },
+    {
+      "sku": "LN-029",
+      "name": "Wooden Pyramid Puzzle",
+      "description": "Twenty-ball pyramid brain teaser in a wooden tray.\n\nA classic 3D logic puzzle: fit the joined wooden ball pieces back into a perfect pyramid. Builds spatial reasoning and patience.",
+      "price": 299,
+      "stock": 16,
+      "category": "Educational Toys",
+      "minAgeMonths": 72,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": true,
+      "materials": [
+        {
+          "name": "Beech wood",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/wooden-pyramid-puzzle/natural-photo.jpg",
+        "frontend/public/images/products/wooden-pyramid-puzzle/natural-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Harder than it looks",
+          "comment": "Took the whole family an evening to solve."
+        },
+        {
+          "rating": 4,
+          "title": "Lovely wood",
+          "comment": "Smooth finish and a satisfying click when solved."
+        }
+      ]
+    },
+    {
+      "sku": "LN-030",
+      "name": "Wooden Burr Puzzle",
+      "description": "Interlocking wooden stick puzzle that hides a secret.\n\nA traditional interlocking burr puzzle with a ball hidden in its centre. It looks simple, until you try to take it apart and put it back together.",
+      "price": 249,
+      "stock": 14,
+      "category": "Educational Toys",
+      "minAgeMonths": 96,
+      "maxAgeMonths": 144,
+      "ageBand": "6-9y",
+      "hasSmallParts": true,
+      "materials": [
+        {
+          "name": "Pine wood",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/wooden-burr-puzzle/natural-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Brilliant brain teaser",
+          "comment": "He finally cracked it after two days and was so proud."
+        },
+        {
+          "rating": 4,
+          "title": "Classic puzzle",
+          "comment": "Well made pieces, nicely sanded."
+        }
+      ]
+    },
+    {
+      "sku": "LN-031",
+      "name": "Kids Baseball Cap",
+      "description": "Washed-cotton cap with an adjustable strap.\n\nA soft washed-cotton baseball cap with a curved brim for sun protection and an adjustable back strap that fits growing heads.",
+      "price": 179,
+      "stock": 34,
+      "category": "Clothing",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 144,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton twill",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/kids-baseball-cap/denim-blue-photo.jpg",
+        "frontend/public/images/products/kids-baseball-cap/stone-white-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Fits well",
+          "comment": "Adjustable strap fits my 7 and 11 year olds."
+        },
+        {
+          "rating": 4,
+          "title": "Soft cotton",
+          "comment": "The denim blue is a nice everyday colour."
+        }
+      ]
+    },
+    {
+      "sku": "LN-032",
+      "name": "Silicone Catch-All Bib",
+      "description": "Soft silicone bib with a deep food-catcher pocket.\n\nA flexible, waterproof silicone bib with a wide pocket that catches spills before they hit the floor. The adjustable neck grows with your baby, and it rinses clean in seconds.",
+      "price": 199,
+      "stock": 40,
+      "category": "Baby Care",
+      "minAgeMonths": 6,
+      "maxAgeMonths": 36,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Food-grade Silicone",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/silicone-catch-all-bib/ocean-blue-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Catches everything",
+          "comment": "The pocket actually holds its shape, so spilled peas land in it, not on the floor."
+        },
+        {
+          "rating": 5,
+          "title": "Easy to clean",
+          "comment": "Rinse under the tap and it's done. Rolls up for the nappy bag."
+        }
+      ]
+    },
+    {
+      "sku": "LN-033",
+      "name": "Infrared Baby Thermometer",
+      "description": "One-second forehead and ear readings with a fever alert.\n\nA gentle no-touch forehead and ear thermometer that reads in about one second. The colour-coded display shows green for normal, amber for raised and red for fever, so you can check a sleeping baby without waking them.",
+      "price": 699,
+      "stock": 35,
+      "category": "Baby Care",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 144,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "ABS housing",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/infrared-baby-thermometer/white-photo.jpg",
+        "frontend/public/images/products/infrared-baby-thermometer/white-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Quick and gentle",
+          "comment": "Read her temperature while she slept, without waking her."
+        },
+        {
+          "rating": 4,
+          "title": "Clear display",
+          "comment": "The colour code is reassuring at 3am."
+        }
+      ]
+    },
+    {
+      "sku": "LN-034",
+      "name": "Mini Clawfoot Baby Bathtub",
+      "description": "Deep, stable baby tub with a slip-resistant base.\n\nA charming clawfoot-style baby tub with a deep, contoured basin that keeps little ones warm and supported. Rounded rims and a slip-resistant base make bath time calmer for everyone.",
+      "price": 1199,
+      "stock": 12,
+      "category": "Baby Care",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 24,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free Polypropylene",
+          "percent": 100
+        }
+      ],
+      "seller": "nest-and-nook",
+      "images": [
+        "frontend/public/images/products/mini-clawfoot-baby-bathtub/white-photo.jpg",
+        "frontend/public/images/products/mini-clawfoot-baby-bathtub/white-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Bath time favourite",
+          "comment": "Deep enough to keep him warm and very stable."
+        },
+        {
+          "rating": 5,
+          "title": "So pretty",
+          "comment": "Looks lovely in the bathroom and drains fast."
+        }
+      ]
+    },
+    {
+      "sku": "LN-035",
+      "name": "Gentle Baby Skincare Duo",
+      "description": "Calendula wash and soothing oil for delicate skin.\n\nA tear-free calendula hair & body wash paired with a light massage oil. Both are fragrance-light, pH-balanced and made with plant-based ingredients for newborn skin.",
+      "price": 349,
+      "stock": 50,
+      "category": "Baby Care",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 60,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Plant-based ingredients",
+          "percent": 97
+        },
+        {
+          "name": "Natural preservatives",
+          "percent": 3
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/gentle-baby-skincare-duo/calendula-photo.jpg",
+        "frontend/public/images/products/gentle-baby-skincare-duo/calendula-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Calmed her dry skin",
+          "comment": "Light, absorbs quickly and smells barely there."
+        },
+        {
+          "rating": 5,
+          "title": "Tear-free really is",
+          "comment": "No crying at hair wash anymore."
+        }
+      ]
+    },
+    {
+      "sku": "LN-036",
+      "name": "Wooden Baby Hairbrush",
+      "description": "Ultra-soft natural bristles on a beech handle.\n\nA soft-bristle beech hairbrush that gently smooths fine baby hair and helps with cradle cap. The rounded handle is easy for parents, and older toddlers, to hold.",
+      "price": 199,
+      "stock": 30,
+      "category": "Baby Care",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 72,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Beech Wood",
+          "percent": 70
+        },
+        {
+          "name": "Natural bristles",
+          "percent": 30
+        }
+      ],
+      "seller": "nest-and-nook",
+      "images": [
+        "frontend/public/images/products/wooden-baby-hairbrush/natural-beech-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Soft as promised",
+          "comment": "Helped clear his cradle cap in a week."
+        },
+        {
+          "rating": 4,
+          "title": "Nice wood",
+          "comment": "Lovely finish; good for toddlers' hair too."
+        }
+      ]
+    },
+    {
+      "sku": "LN-037",
+      "name": "Fast Digital Bottle Warmer",
+      "description": "Warms milk evenly in minutes with an auto shut-off.\n\nA compact digital warmer that heats milk and baby food evenly in a few minutes, then keeps it at feeding temperature. The auto shut-off and clear indicator light make night feeds simpler.",
+      "price": 899,
+      "stock": 22,
+      "category": "Baby Care",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 24,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free Polypropylene",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/fast-digital-bottle-warmer/white-photo.jpg",
+        "frontend/public/images/products/fast-digital-bottle-warmer/white-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Night feeds sorted",
+          "comment": "Warm milk in a few minutes and the keep-warm mode is great."
+        },
+        {
+          "rating": 4,
+          "title": "Fits our bottles",
+          "comment": "Works with wide and narrow bottles."
+        }
+      ]
+    },
+    {
+      "sku": "LN-038",
+      "name": "Kids Tableware Set",
+      "description": "Plate, bowl, cup, straw and cutlery in matching colours.\n\nA five-piece mealtime set made from durable, dishwasher-safe plant-based material, with a reusable striped straw. Sized for little hands and lightweight enough for self-feeding.",
+      "price": 349,
+      "stock": 28,
+      "category": "Feeding",
+      "minAgeMonths": 12,
+      "maxAgeMonths": 72,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Plant-based PLA",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/kids-tableware-set/terracotta-photo.jpg",
+        "frontend/public/images/products/kids-tableware-set/terracotta-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Bright and sturdy",
+          "comment": "Survived plenty of throws from the high chair."
+        },
+        {
+          "rating": 4,
+          "title": "Nice set",
+          "comment": "The straw is a hit; easy to clean."
+        }
+      ]
+    },
+    {
+      "sku": "LN-039",
+      "name": "Silicone Suction Divided Plate",
+      "description": "Stays-put suction plate with three compartments.\n\nA divided silicone plate with a strong suction base that grips high-chair trays and tables, so food stays on the plate rather than the floor. Soft edges, microwave and dishwasher safe.",
+      "price": 249,
+      "stock": 34,
+      "category": "Feeding",
+      "minAgeMonths": 6,
+      "maxAgeMonths": 36,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Food-grade Silicone",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/silicone-suction-divided-plate/mint-photo.jpg",
+        "frontend/public/images/products/silicone-suction-divided-plate/mint-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Actually stays put",
+          "comment": "Suction holds through toddler tantrums."
+        },
+        {
+          "rating": 5,
+          "title": "Perfect portions",
+          "comment": "The sections make BLW meals easy."
+        }
+      ]
+    },
+    {
+      "sku": "LN-040",
+      "name": "Smart Soothe Bedside Bassinet",
+      "description": "Side-sleeper bassinet with gentle auto-rocking and cry-activated soothing.\n\nA bedside bassinet that sits flush with your bed for easy night feeds. Its soothing module offers gentle rocking, white noise and a soft night light, and can start automatically when it hears crying. The breathable mesh sides and firm, flat mattress follow safe-sleep guidance.",
+      "price": 1799,
+      "stock": 8,
+      "category": "Nursery & Sleep",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 6,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Beech Wood",
+          "percent": 60
+        },
+        {
+          "name": "Breathable mesh",
+          "percent": 40
+        }
+      ],
+      "seller": "nest-and-nook",
+      "images": [
+        "frontend/public/images/products/smart-soothe-bedside-bassinet/white-and-oak-photo.jpg",
+        "frontend/public/images/products/smart-soothe-bedside-bassinet/white-and-oak-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Better sleep for all of us",
+          "comment": "Having her right next to the bed makes night feeds easy, and the gentle rocking settles her fast."
+        },
+        {
+          "rating": 4,
+          "title": "Clever soothing",
+          "comment": "Cry-activated soothing works well; we still check on her as recommended."
+        }
+      ]
+    },
+    {
+      "sku": "LN-041",
+      "name": "Slatted Wooden Crib",
+      "description": "Minimalist solid-wood crib with a 3-height mattress base.\n\nA timeless slatted crib in solid oak-finish wood with a three-height mattress base that lowers as your baby learns to stand. It converts to a toddler bed later.",
+      "price": 1749,
+      "stock": 6,
+      "category": "Nursery & Sleep",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 48,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Solid Wood",
+          "percent": 100
+        }
+      ],
+      "seller": "nest-and-nook",
+      "images": [
+        "frontend/public/images/products/slatted-wooden-crib/natural-oak-photo.jpg",
+        "frontend/public/images/products/slatted-wooden-crib/natural-oak-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Beautiful and solid",
+          "comment": "Simple design, no wobble, and lowering the base was easy."
+        },
+        {
+          "rating": 5,
+          "title": "Will last years",
+          "comment": "Love that it becomes a toddler bed."
+        }
+      ]
+    },
+    {
+      "sku": "LN-042",
+      "name": "Duck Night Light & Soother",
+      "description": "Tap-to-dim silicone night light with white-noise sounds.\n\nA squishy silicone duck that glows a warm, eye-friendly light for night feeds and plays gentle white-noise sounds. Tap to change brightness; it charges by USB and runs all night.",
+      "price": 449,
+      "stock": 45,
+      "category": "Nursery & Sleep",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 96,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Food-grade Silicone",
+          "percent": 85
+        },
+        {
+          "name": "Electronics",
+          "percent": 15
+        }
+      ],
+      "seller": "nest-and-nook",
+      "images": [
+        "frontend/public/images/products/duck-night-light-and-soother/warm-glow-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Adorable and useful",
+          "comment": "Perfect dim glow for night feeds and the white noise helps."
+        },
+        {
+          "rating": 5,
+          "title": "Kids love it",
+          "comment": "My toddler taps it to turn it on at bedtime."
+        }
+      ]
+    },
+    {
+      "sku": "LN-043",
+      "name": "Wooden Baby Play Gym & Mat",
+      "description": "A-frame play gym with hanging wooden toys and a soft mat.\n\nA Scandinavian-style wooden play gym with detachable hanging toys and a padded cotton mat. It encourages reaching, batting and tummy time.",
+      "price": 1299,
+      "stock": 14,
+      "category": "Nursery & Sleep",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 12,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Beech Wood",
+          "percent": 60
+        },
+        {
+          "name": "Organic Cotton mat",
+          "percent": 40
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/wooden-baby-play-gym-and-mat/natural-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Gorgeous play gym",
+          "comment": "She bats at the wooden toys for ages."
+        },
+        {
+          "rating": 5,
+          "title": "Folds flat",
+          "comment": "Easy to put away when guests come."
+        }
+      ]
+    },
+    {
+      "sku": "LN-044",
+      "name": "ISOFIX High-Back Booster Seat",
+      "description": "Adjustable high-back booster with ISOFIX connectors.\n\nA high-back booster with ISOFIX connectors for a secure fit, side-impact protection and an adjustable headrest that grows with your child. The padded cover comes off for washing.",
+      "price": 1499,
+      "stock": 10,
+      "category": "Strollers & Travel",
+      "minAgeMonths": 48,
+      "maxAgeMonths": 144,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polypropylene frame",
+          "percent": 70
+        },
+        {
+          "name": "Polyester cover",
+          "percent": 30
+        }
+      ],
+      "seller": "roam-kids-gear",
+      "images": [
+        "frontend/public/images/products/isofix-high-back-booster-seat/charcoal-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Easy to install",
+          "comment": "ISOFIX clicks in firmly; headrest adjusts in seconds."
+        },
+        {
+          "rating": 4,
+          "title": "Comfy on long drives",
+          "comment": "He falls asleep in it without slumping."
+        }
+      ]
+    },
+    {
+      "sku": "LN-045",
+      "name": "Ultra-Compact Travel Stroller",
+      "description": "One-hand fold, cabin-size, 6.5 kg lightweight stroller.\n\nA lightweight travel stroller that folds with one hand into a cabin-size package. It has a near-flat recline, an extendable UPF 50+ canopy, all-wheel suspension and a roomy basket.",
+      "price": 1699,
+      "stock": 20,
+      "category": "Strollers & Travel",
+      "minAgeMonths": 6,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Aluminium frame",
+          "percent": 60
+        },
+        {
+          "name": "Recycled polyester",
+          "percent": 40
+        }
+      ],
+      "seller": "roam-kids-gear",
+      "images": [
+        "frontend/public/images/products/ultra-compact-travel-stroller/silver-grey-photo.jpg",
+        "frontend/public/images/products/ultra-compact-travel-stroller/midnight-black-photo.jpg",
+        "frontend/public/images/products/ultra-compact-travel-stroller/silver-grey-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Fits in the overhead bin",
+          "comment": "Folded with one hand at the gate. Game changer for travel."
+        },
+        {
+          "rating": 5,
+          "title": "Smooth ride",
+          "comment": "Light but handles pavements well."
+        }
+      ]
+    },
+    {
+      "sku": "LN-046",
+      "name": "Carrycot Pram Travel System",
+      "description": "Pram with lie-flat carrycot that converts to a seat unit.\n\nA complete travel system: a lie-flat carrycot for newborns that swaps for a parent- or world-facing seat as your baby grows. Puncture-proof wheels and a smooth suspension handle city streets and parks.",
+      "price": 1799,
+      "stock": 5,
+      "category": "Strollers & Travel",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 48,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Aluminium frame",
+          "percent": 55
+        },
+        {
+          "name": "Melange polyester",
+          "percent": 45
+        }
+      ],
+      "seller": "roam-kids-gear",
+      "images": [
+        "frontend/public/images/products/carrycot-pram-travel-system/heather-grey-photo.jpg",
+        "frontend/public/images/products/carrycot-pram-travel-system/heather-grey-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "From birth onward",
+          "comment": "The carrycot is so cosy; swapping to the seat was easy."
+        },
+        {
+          "rating": 4,
+          "title": "Great on bumpy paths",
+          "comment": "Suspension is excellent. It's a bit wide for tiny lifts."
+        }
+      ]
+    },
+    {
+      "sku": "LN-047",
+      "name": "Convertible High Chair",
+      "description": "Modern high chair that grows into a toddler chair.\n\nA modern high chair with walnut-finish legs, a removable dishwasher-safe tray and an adjustable footrest. Remove the tray and legs extension and it becomes a toddler chair.",
+      "price": 1399,
+      "stock": 13,
+      "category": "Strollers & Travel",
+      "minAgeMonths": 6,
+      "maxAgeMonths": 72,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Polypropylene seat",
+          "percent": 60
+        },
+        {
+          "name": "Walnut-finish wood",
+          "percent": 40
+        }
+      ],
+      "seller": "roam-kids-gear",
+      "images": [
+        "frontend/public/images/products/convertible-high-chair/white-and-walnut-photo.jpg",
+        "frontend/public/images/products/convertible-high-chair/white-and-walnut-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Stylish and practical",
+          "comment": "Looks great in our kitchen and the tray goes in the dishwasher."
+        },
+        {
+          "rating": 5,
+          "title": "Grows with her",
+          "comment": "Now used as her little chair at the table."
+        }
+      ]
+    },
+    {
+      "sku": "LN-048",
+      "name": "Soft Structured Baby Carrier",
+      "description": "Padded front carrier with lumbar support.\n\nA soft structured carrier with padded straps and a wide lumbar belt that spreads your little one's weight. It supports an ergonomic \"M\" leg position for healthy hips.",
+      "price": 949,
+      "stock": 12,
+      "category": "Strollers & Travel",
+      "minAgeMonths": 4,
+      "maxAgeMonths": 36,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton canvas",
+          "percent": 80
+        },
+        {
+          "name": "Foam padding",
+          "percent": 20
+        }
+      ],
+      "seller": "roam-kids-gear",
+      "images": [
+        "frontend/public/images/products/soft-structured-baby-carrier/camel-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 4,
+          "title": "Comfortable for walks",
+          "comment": "The hip belt takes the weight off my shoulders."
+        },
+        {
+          "rating": 5,
+          "title": "Easy to put on",
+          "comment": "Simple buckles, works for both of us."
+        }
+      ]
+    },
+    {
+      "sku": "LN-049",
+      "name": "Rainbow Stacking Cups",
+      "description": "Ten nesting, stacking and pouring cups.\n\nTen bright cups that nest, stack into a tower and double as bath-time pourers. They teach size, colour and counting, and the holes in the bases make little showers.",
+      "price": 199,
+      "stock": 40,
+      "category": "Educational Toys",
+      "minAgeMonths": 6,
+      "maxAgeMonths": 48,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free plastic",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/rainbow-stacking-cups/rainbow-photo.jpg",
+        "frontend/public/images/products/rainbow-stacking-cups/rainbow-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Endless play",
+          "comment": "Stacking, nesting and pouring in the bath. Best value toy."
+        },
+        {
+          "rating": 5,
+          "title": "Bright colours",
+          "comment": "He knocks the tower down every time and laughs."
+        }
+      ]
+    },
+    {
+      "sku": "LN-050",
+      "name": "Textured Sensory Ball",
+      "description": "Soft, bumpy, easy-grip ball for tiny hands.\n\nA soft, lightly squishy ball covered in bumps and ridges in bright contrasting colours. Easy for babies to grip, roll and chase, and gentle if it bounces back.",
+      "price": 159,
+      "stock": 50,
+      "category": "Educational Toys",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 36,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "BPA-free PVC-free soft plastic",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/textured-sensory-ball/multicolour-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Easy to grip",
+          "comment": "Perfect size for little hands and it rolls slowly."
+        },
+        {
+          "rating": 4,
+          "title": "Fun textures",
+          "comment": "Bumps are great for teething too."
+        }
+      ]
+    },
+    {
+      "sku": "LN-051",
+      "name": "Rubber Duck Bath Pals",
+      "description": "Mould-free sealed bath ducks, set of 3.\n\nClassic yellow bath ducks made from natural rubber and sealed with no holes, so no water gets in and no mould grows inside. Bath time with no hidden grime.",
+      "price": 179,
+      "stock": 55,
+      "category": "Baby Care",
+      "minAgeMonths": 6,
+      "maxAgeMonths": 60,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Natural Rubber",
+          "percent": 100
+        }
+      ],
+      "seller": "purecare-baby",
+      "images": [
+        "frontend/public/images/products/rubber-duck-bath-pals/classic-yellow-photo.jpg",
+        "frontend/public/images/products/rubber-duck-bath-pals/classic-yellow-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "No mould!",
+          "comment": "Sealed ducks mean nothing gross inside. Finally."
+        },
+        {
+          "rating": 5,
+          "title": "Classic",
+          "comment": "Exactly the bath ducks I remember."
+        }
+      ]
+    },
+    {
+      "sku": "LN-052",
+      "name": "Hooded Kids Raincoat",
+      "description": "Long waterproof raincoat with a roomy hood.\n\nA long, fully waterproof raincoat with taped seams, a peaked hood and press studs that are easy for small fingers. Reflective trims help on grey mornings.",
+      "price": 549,
+      "stock": 30,
+      "category": "Clothing",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 96,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Recycled Polyester (PU-coated)",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/hooded-kids-raincoat/sunshine-yellow-photo.jpg",
+        "frontend/public/images/products/hooded-kids-raincoat/royal-blue-photo.jpg",
+        "frontend/public/images/products/hooded-kids-raincoat/sunshine-yellow-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Truly waterproof",
+          "comment": "Dry underneath after a rainy school run."
+        },
+        {
+          "rating": 5,
+          "title": "Easy poppers",
+          "comment": "She can do it up herself."
+        }
+      ]
+    },
+    {
+      "sku": "LN-053",
+      "name": "Teddy Ribbed Pyjama Set",
+      "description": "Soft ribbed two-piece PJs with bunny-ear collar.\n\nA cosy two-piece pyjama set in stretchy ribbed cotton with a little teddy print and bunny-ear collar. It's snug-fitting for safe sleepwear, with soft cuffs that stay put.",
+      "price": 399,
+      "stock": 58,
+      "category": "Clothing",
+      "minAgeMonths": 12,
+      "maxAgeMonths": 60,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 95
+        },
+        {
+          "name": "Elastane",
+          "percent": 5
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/teddy-ribbed-pyjama-set/sage-photo.jpg",
+        "frontend/public/images/products/teddy-ribbed-pyjama-set/blush-pink-photo.jpg",
+        "frontend/public/images/products/teddy-ribbed-pyjama-set/sky-blue-photo.jpg",
+        "frontend/public/images/products/teddy-ribbed-pyjama-set/sage-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "So soft",
+          "comment": "Stretchy ribbed cotton and the bunny-ear collar is adorable."
+        },
+        {
+          "rating": 5,
+          "title": "Washes beautifully",
+          "comment": "Bought all three colours."
+        }
+      ]
+    },
+    {
+      "sku": "LN-054",
+      "name": "First Walker High-Tops",
+      "description": "Flexible soft-sole high-tops for first steps.\n\nSoft high-top sneakers with a flexible, grippy sole and a padded ankle collar for wobbly first steps. A wide toe box lets little feet spread naturally.",
+      "price": 499,
+      "stock": 15,
+      "category": "Shoes",
+      "minAgeMonths": 9,
+      "maxAgeMonths": 24,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Soft leather",
+          "percent": 70
+        },
+        {
+          "name": "Rubber sole",
+          "percent": 30
+        }
+      ],
+      "seller": "little-steps-co",
+      "images": [
+        "frontend/public/images/products/first-walker-high-tops/dove-grey-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Perfect first shoes",
+          "comment": "Flexible sole; he walked confidently in them."
+        },
+        {
+          "rating": 4,
+          "title": "Cute and comfy",
+          "comment": "The zip makes them easy to put on."
+        }
+      ]
+    },
+    {
+      "sku": "LN-055",
+      "name": "Wide-Brim Straw Sun Hat",
+      "description": "Lightweight straw hat with a wide, floppy brim.\n\nA breathable natural-straw sun hat with a generous brim that shades the face, neck and shoulders. An adjustable inner band gives a comfortable fit.",
+      "price": 229,
+      "stock": 20,
+      "category": "Clothing",
+      "minAgeMonths": 12,
+      "maxAgeMonths": 72,
+      "ageBand": "1-3y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Paper straw",
+          "percent": 100
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/wide-brim-straw-sun-hat/natural-straw-photo.jpg",
+        "frontend/public/images/products/wide-brim-straw-sun-hat/natural-straw-view2.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Great sun cover",
+          "comment": "Shades her face and shoulders at the beach."
+        },
+        {
+          "rating": 4,
+          "title": "Lightweight",
+          "comment": "Packs flat in the beach bag."
+        }
+      ]
+    },
+    {
+      "sku": "LN-056",
+      "name": "Chunky Knit Jumper",
+      "description": "Cosy chunky-knit jumper in soft cotton blend.\n\nA snuggly chunky-knit jumper in a soft cotton blend with a relaxed fit and ribbed cuffs. It's warm without being itchy.",
+      "price": 449,
+      "stock": 17,
+      "category": "Clothing",
+      "minAgeMonths": 3,
+      "maxAgeMonths": 24,
+      "ageBand": "0-12m",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Cotton",
+          "percent": 70
+        },
+        {
+          "name": "Acrylic",
+          "percent": 30
+        }
+      ],
+      "seller": "tinythreads-boutique",
+      "images": [
+        "frontend/public/images/products/chunky-knit-jumper/mustard-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Snuggly",
+          "comment": "Warm, soft and not itchy at all."
+        },
+        {
+          "rating": 5,
+          "title": "Gorgeous colour",
+          "comment": "The mustard is so cheerful."
+        }
+      ]
+    },
+    {
+      "sku": "LN-057",
+      "name": "Wooden Railway Set",
+      "description": "Track, bridges and train for open-ended play.\n\nA starter wooden railway with curved and straight track, two arched bridges and a magnetic train. It works with major wooden track systems.",
+      "price": 849,
+      "stock": 16,
+      "category": "Educational Toys",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 96,
+      "ageBand": "3-5y",
+      "hasSmallParts": true,
+      "materials": [
+        {
+          "name": "Beech Wood",
+          "percent": 90
+        },
+        {
+          "name": "Magnets & wheels",
+          "percent": 10
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/wooden-railway-set/natural-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Hours of play",
+          "comment": "He builds a new track layout every day."
+        },
+        {
+          "rating": 5,
+          "title": "Works with our old set",
+          "comment": "Fits perfectly with the track we had."
+        }
+      ]
+    },
+    {
+      "sku": "LN-058",
+      "name": "Chunky Crayon Set (12)",
+      "description": "Easy-grip washable crayons in 12 bold colours.\n\nThick, easy-grip crayons made with non-toxic, washable wax. They're tough enough for heavy-handed toddlers and bright on any paper.",
+      "price": 129,
+      "stock": 60,
+      "category": "School Supplies",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 96,
+      "ageBand": "3-5y",
+      "hasSmallParts": false,
+      "materials": [
+        {
+          "name": "Non-toxic wax",
+          "percent": 100
+        }
+      ],
+      "seller": "smartplay-toys",
+      "images": [
+        "frontend/public/images/products/chunky-crayon-set-12/bright-photo.jpg"
+      ],
+      "reviews": [
+        {
+          "rating": 5,
+          "title": "Unbreakable so far",
+          "comment": "Thick crayons survive my heavy-handed toddler."
+        },
+        {
+          "rating": 4,
+          "title": "Bright colours",
+          "comment": "Washes off the table easily."
+        }
+      ]
+    }
+  ]
+}

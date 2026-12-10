@@ -1,0 +1,53 @@
+@model IReadOnlyList<AddressDto>
+@{
+    ViewData["Title"] = "Addresses";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Addresses</h1>
+    <a class="btn btn-primary" asp-action="Create">Add address</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>You have not saved an address yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Address</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var address in Model)
+        {
+            <tr>
+                <td>
+                    @address.BuildingNumber @address.Street
+                    @if (!string.IsNullOrWhiteSpace(address.ApartmentNumber))
+                    {
+                        <span>, Apt @address.ApartmentNumber</span>
+                    }
+                    <div>@address.City @address.PostalCode</div>
+                    @if (address.IsUsedByOrder)
+                    {
+                        <span class="badge text-bg-secondary">Used by an order</span>
+                    }
+                </td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@address.AddressID">Edit</a>
+                    @if (!address.IsUsedByOrder)
+                    {
+                        <form asp-action="Delete" asp-route-id="@address.AddressID" method="post" class="d-inline" onsubmit="return confirm('Delete this address?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

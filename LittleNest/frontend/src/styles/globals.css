@@ -1,0 +1,71 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/nunito-sans";
+@import "lenis/dist/lenis.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Global rules are kept deliberately small so this module can be merged with
+ * other frontends (seller portal, dashboard, chatbot) without style conflicts.
+ * App-specific custom properties use the --ln- prefix.
+ */
+@layer base {
+  :root {
+    --ln-header-h: 72px;
+    color-scheme: light;
+  }
+  html {
+    /* A real background on the root element: Chrome paints the canvas outside
+       the body (and behind fixed overlays) black when it is missing. */
+    background-color: theme("colors.cream");
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  button, [role="button"], a, label[for], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 2.5px solid theme("colors.brand.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+  img, video { max-width: 100%; }
+}
+
+@layer components {
+  .ln-container { @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-10; }
+  .ln-input {
+    @apply w-full min-w-0 rounded-full border border-line bg-paper px-4 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-soft/70 focus:border-brand;
+  }
+  .ln-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .ln-select {
+    @apply w-full min-w-0 cursor-pointer appearance-none rounded-full border border-line bg-paper bg-no-repeat py-2.5 pl-4 pr-10 text-sm text-ink outline-none transition-colors focus:border-brand;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23417D76' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+  }
+  .ln-label { @apply mb-1.5 block pl-1 text-xs font-bold uppercase tracking-[0.12em] text-ink-soft; }
+}
+
+/* Locked scroll while a drawer/modal is open (set by useScrollLock). */
+html.ln-scroll-locked, html.ln-scroll-locked body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,20 @@
+@model UserProfileDto
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h1>Your profile</h1>
+<dl class="row col-lg-8">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Phone</dt>
+    <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Phone) ? "—" : Model.Phone)</dd>
+    <dt class="col-sm-3">Role</dt>
+    <dd class="col-sm-9">@Model.Role</dd>
+    <dt class="col-sm-3">Joined</dt>
+    <dd class="col-sm-9">@(Model.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd") ?? "-")</dd>
+</dl>
+<a class="btn btn-primary" asp-action="Edit">Edit profile</a>
+<a class="btn btn-outline-secondary" asp-action="ChangePassword">Change password</a>
