@@ -14,6 +14,9 @@ namespace LittleNest.Commerce.BLL.Interfaces
 
         Task<bool> UpdateProductAsync(UpdateProductDto productDto);
 
+        /// <summary>Sets the stock only if it is still <paramref name="expectedQuantity"/> (atomic). False if it changed.</summary>
+        Task<bool> TrySetStockAsync(int productId, int expectedQuantity, int newQuantity);
+
         Task<bool> DeactivateProductAsync(int id);
         Task<List<ProductDto>> SearchProductsAsync(ProductSearchDto search);
     }

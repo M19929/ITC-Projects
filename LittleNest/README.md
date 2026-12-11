@@ -108,7 +108,7 @@ To work on the UI without any backend, run `npm run dev` in `frontend/` with the
 | `cd frontend && npm run typecheck && npm test` | TypeScript strict + Vitest unit tests (cart maths in EGP, AI parsing, formatting) |
 | `cd frontend && npm run test:e2e` | Playwright UI suite against the mock backend (desktop, tablet, mobile) |
 | `cd frontend && npm run test:live` | Playwright full-stack suite (desktop + mobile): real UI ↔ Identity, Commerce, AI ↔ SQL Server, for visitor, parent, seller and admin; every test fails on console errors, page errors, failed requests and unexpected HTTP errors (needs steps 1–2 above) |
-| `cd frontend && npm run build` | type-check + production build |
+| `cd frontend && VITE_USE_MOCKS=false npm run build` | type-check + production build (`VITE_USE_MOCKS` must be set to `false` or `true`, in the environment or `frontend/.env`) |
 
 ## Layout
 

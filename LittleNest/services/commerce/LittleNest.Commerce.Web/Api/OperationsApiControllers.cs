@@ -1,5 +1,6 @@
 using LittleNest.Commerce.BLL.DTOs;
 using LittleNest.Commerce.BLL.Interfaces;
+using LittleNest.Commerce.DAL.Repositories;
 using LittleNest.Commerce.Web.Integration;
 using LittleNest.Shared.Auth;
 using Microsoft.AspNetCore.Authorization;
@@ -189,7 +190,8 @@ public sealed class ShipmentsApiController : CommerceApiControllerBase
 
     /// <summary>
     /// shippingStatus: Pending | Shipped | InTransit | Delivered | Cancelled. Also recalculates the seller order
-    /// and overall order status. 200 / 400 / 403 / 404.
+    /// and overall order status. Cancelling a pending shipment returns its items to stock.
+    /// 200 / 400 / 403 / 404 / 409 (transition not allowed).
     /// </summary>
     [HttpPatch("shipments/{shipmentId:int}/status")]
     public async Task<ActionResult<ShipmentResponse>> UpdateStatus(int shipmentId, ShipmentStatusRequest request, CancellationToken ct)
@@ -206,9 +208,14 @@ public sealed class ShipmentsApiController : CommerceApiControllerBase
             return denied;
         }
 
-        if (!await _shipments.UpdateShipmentStatusAsync(shipmentId, request.ShippingStatus))
+        switch (await _shipments.ChangeShipmentStatusAsync(shipmentId, request.ShippingStatus))
         {
-            return FieldProblem(nameof(request.ShippingStatus), "shippingStatus must be one of: Pending, Shipped, InTransit, Delivered, Cancelled.");
+            case StatusUpdateOutcome.InvalidStatus:
+                return FieldProblem(nameof(request.ShippingStatus), "shippingStatus must be one of: Pending, Shipped, InTransit, Delivered, Cancelled.");
+            case StatusUpdateOutcome.NotFound:
+                return NotFoundProblem("Shipment not found.");
+            case StatusUpdateOutcome.NotAllowed:
+                return ConflictProblem("A shipment can only move forward (Pending → Shipped → InTransit → Delivered) and can only be cancelled while it is still Pending.");
         }
 
         return Ok(ShipmentResponse.From((await _shipments.GetShipmentByIdAsync(shipmentId))!));
@@ -258,7 +265,7 @@ public sealed class PaymentsApiController : CommerceApiControllerBase
         return ownerId == CurrentUserId || User.IsAdmin() ? Ok(PaymentResponse.From(payment)) : NotFoundProblem("Payment not found.");
     }
 
-    /// <summary>paymentStatus: Pending | Paid | Failed | Refunded. Admin only. 200 / 400 / 403 / 404.</summary>
+    /// <summary>paymentStatus: Pending | Paid | Failed | Refunded. Admin only. 200 / 400 / 403 / 404 / 409 (transition not allowed).</summary>
     [Authorize(Roles = Roles.Admin, AuthenticationSchemes = LittleNestAuth.ApiScheme)]
     [HttpPatch("{paymentId:int}/status")]
     public async Task<ActionResult<PaymentResponse>> UpdateStatus(int paymentId, PaymentStatusRequest request)
@@ -268,9 +275,14 @@ public sealed class PaymentsApiController : CommerceApiControllerBase
             return NotFoundProblem("Payment not found.");
         }
 
-        if (!await _payments.UpdatePaymentStatusAsync(paymentId, request.PaymentStatus, request.TransactionReference))
+        switch (await _payments.ChangePaymentStatusAsync(paymentId, request.PaymentStatus, request.TransactionReference))
         {
-            return FieldProblem(nameof(request.PaymentStatus), "paymentStatus must be one of: Pending, Paid, Failed, Refunded.");
+            case StatusUpdateOutcome.InvalidStatus:
+                return FieldProblem(nameof(request.PaymentStatus), "paymentStatus must be one of: Pending, Paid, Failed, Refunded.");
+            case StatusUpdateOutcome.NotFound:
+                return NotFoundProblem("Payment not found.");
+            case StatusUpdateOutcome.NotAllowed:
+                return ConflictProblem("That payment change is not allowed: Pending → Paid | Failed, Failed → Pending | Paid, Paid → Refunded. Refunded is final.");
         }
 
         return Ok(PaymentResponse.From((await _payments.GetPaymentByIdAsync(paymentId))!));

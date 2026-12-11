@@ -177,6 +177,11 @@ public sealed class OrdersApiController : CommerceApiControllerBase
             return BadRequestProblem("Not enough stock for: " + string.Join(", ", shortages) + ".");
         }
 
+        if (cart.TotalAmount > OrderService.MaxOrderTotal)
+        {
+            return BadRequestProblem("The order total is above the maximum of EGP 99,999,999.99 per order. Split it into smaller orders.");
+        }
+
         var orderId = await _orders.CheckoutAsync(new CheckoutDto { UserId = userId, AddressId = request.AddressId, PaymentMethod = paymentMethod });
         if (orderId == null)
         {

@@ -35,6 +35,26 @@ describe("understanding questions", () => {
     expect(understand("Gift for a 5 year old under EGP 1,500")).toMatchObject({ ageMonths: 60, budget: 1500, gift: true });
     expect(understand("ملابس قطن لطفل ٦ شهور أقل من ٨٠٠ جنيه")).toMatchObject({ ageMonths: 6, budget: 800, categories: ["clothing"] });
   });
+
+  it("does not read 'under N' as a budget without a currency or price word", () => {
+    expect(understand("toys for kids under 3").budget).toBeUndefined();
+    expect(understand("toys under 3 years old")).toMatchObject({ ageMonths: 36, budget: undefined });
+    expect(understand("لعب لحد 3 سنين").budget).toBeUndefined();
+    expect(understand("عايز 2 جاكيت").budget).toBeUndefined();
+  });
+
+  it("reads 'under N' as a budget with a currency or price word", () => {
+    expect(understand("toys under 500 EGP").budget).toBe(500);
+    expect(understand("toys under 300, my budget is tight").budget).toBe(300);
+    expect(understand("my budget is 750").budget).toBe(750);
+    expect(understand("هدية بسعر أقل من 400").budget).toBe(400);
+    expect(understand("لعبة ب 250 ج").budget).toBe(250);
+  });
+
+  it("reads the Arabic thousands separator", () => {
+    expect(understand("أقل من ١٬٥٠٠ جنيه").budget).toBe(1500);
+    expect(understand("في حدود ٢٬٥٠٠٫٥٠ ج.م").budget).toBe(2500.5);
+  });
 });
 
 describe("recommend", () => {

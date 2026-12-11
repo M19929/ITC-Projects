@@ -83,11 +83,11 @@ export const commerce = <T>(p: string, i?: RequestInit & { token?: string }) => 
 | 201 | Created (`Location` header set) |
 | 204 | Done, no body (DELETE, clear cart, change password) |
 | 400 | Invalid input or business rule (`validation_failed` with `errors`, or `bad_request`) |
-| 401 | No / invalid / expired token (`unauthorized`), wrong login (`invalid_credentials`) |
+| 401 | No / invalid / expired token (`unauthorized`), wrong login (`invalid_credentials`), session can no longer be refreshed (`session_expired`) |
 | 403 | Authenticated but not allowed (`forbidden`): wrong role, not your resource, seller not approved |
 | 404 | Not found, or not yours (other users' orders and payments read as 404) |
 | 405 | Wrong HTTP method on an existing route (`method_not_allowed`) |
-| 409 | Conflict (`conflict`): duplicate email, SKU or category name, a resource in use, or any database constraint violation (CHECK, FK, unique), e.g. stock changed under you |
+| 409 | Conflict (`conflict`): duplicate email, SKU or category name, a resource in use, a status change that is not allowed, or any database constraint violation (CHECK, FK, unique), e.g. stock changed under you. Also when a parallel request locked or changed the same rows (deadlock, lock timeout): nothing was saved, retry |
 | 413 / 415 | Upload too large / wrong content type |
 | 500 | Unexpected server error (`internal_error`). Details are only in the server log; quote `correlationId`. |
 | 502 / 503 / 504 | The other backend is failing / down / too slow (`upstream_error` / `upstream_unavailable` / `upstream_timeout`). Safe to retry later. |
@@ -111,7 +111,7 @@ export const commerce = <T>(p: string, i?: RequestInit & { token?: string }) => 
 ```
 
 - Switch on **`code`** (stable), not `title` (human-readable).
-- Codes: `validation_failed`, `bad_request`, `unauthorized`, `invalid_credentials`, `forbidden`,
+- Codes: `validation_failed`, `bad_request`, `unauthorized`, `invalid_credentials`, `session_expired`, `forbidden`,
   `not_found`, `method_not_allowed`, `conflict`, `payload_too_large`, `unsupported_media_type`,
   `upstream_unavailable`, `upstream_timeout`, `upstream_error`, `internal_error`
   (and `invalid_internal_key`, which only service-to-service calls can get).
@@ -129,6 +129,9 @@ export const commerce = <T>(p: string, i?: RequestInit & { token?: string }) => 
    an authenticated call, send the user to login.
 4. `POST /api/v1/auth/refresh` (with a still-valid token) re-issues a token with the **current** role and
    seller status. Call it after a seller application is approved, so the UI gets `role: "Seller"`.
+   A refreshed token never lasts past `LITTLENEST_JWT_MAX_SESSION_HOURS` (default 24) after the original
+   sign-in, and refresh answers `401 session_expired` when that time is up, the password was changed since the
+   sign-in, or the account no longer exists: send the user to login.
 
 Keep the token in memory (React state/context) and, if needed, `sessionStorage`. The APIs never set cookies.
 
@@ -152,8 +155,8 @@ Legend: 🔓 anonymous · 👤 any signed-in user · 🛍 Seller/Admin · 🛡 A
 | Method | Path | Auth | Body | Success | Errors |
 |---|---|---|---|---|---|
 | POST | `/register` | 🔓 | `{ fullName, email, password, phone? }` (password 8–128) | 201 `AuthResponse` | 400, 409 email exists |
-| POST | `/login` | 🔓 | `{ email, password }` | 200 `AuthResponse` | 400, 401 `invalid_credentials` |
-| POST | `/refresh` | 👤 | – | 200 `AuthResponse` | 401 |
+| POST | `/login` | 🔓 | `{ email, password }` | 200 `AuthResponse` | 400, 401 `invalid_credentials`, 429 `too_many_requests` (`Retry-After`: after `LITTLENEST_LOGIN_MAX_FAILURES` failures for the email from one IP, or 4× that for the email from any IPs) |
+| POST | `/refresh` | 👤 | – | 200 `AuthResponse` | 401 (`session_expired`: session too old, password changed, account removed) |
 | GET | `/me` | 👤 | – | 200 `User` | 401 |
 
 ```json
@@ -254,7 +257,7 @@ Use `isUsedByOrder` to disable the delete button.
 | GET | `/` | 🔓 | `?keyword&categoryId&minPrice&maxPrice&ageMonths&materialId&inStockOnly=true` | 200 `Product[]` (active only) | 400 |
 | GET | `/{productId}` | 🔓 | – | 200 `Product` (also inactive, see `isActive`) | 404 |
 | POST | `/` | 🛍 | `ProductCreate` | 201 `Product` | 400, 403 not approved, 409 SKU exists, 503 Identity down |
-| PUT | `/{productId}` | 🛍 owner | `ProductCreate` + `isActive` (required) | 200 `Product` | 400, 403, 404, 409 |
+| PUT | `/{productId}` | 🛍 owner | `ProductCreate` + `isActive` (required) + `expectedStockQuantity?` | 200 `Product` | 400, 403, 404, 409 (SKU exists, or the stock changed since `expectedStockQuantity` was read) |
 | DELETE | `/{productId}` | 🛍 owner | – | 204 (soft delete: `isActive=false`) | 403, 404 |
 
 ```json
@@ -265,6 +268,11 @@ Use `isUsedByOrder` to disable the delete button.
 ```
 Rules: `productName` ≤ 200, `description` ≤ 2000, `price` 0.01–99,999,999.99, `sku` 1–100 and unique,
 ages 0–600 months with min ≤ max, `categoryId` must exist.
+
+Stock on `PUT`: leave `stockQuantity` out (or `null`) to keep the current stock, so editing a product's details
+never resets it. To change it, send `stockQuantity` together with `expectedStockQuantity` (the value you showed
+the user): if checkout or another edit changed the stock in the meantime you get `409` instead of overwriting
+it. Use `/api/v1/inventory/{productId}/adjust` for relative changes.
 
 ```json
 // Product
@@ -334,7 +342,7 @@ the client from `parentCategoryId`.
 ### Checkout and orders: `/api/v1/orders` 👤
 | Method | Path | Body | Success | Errors |
 |---|---|---|---|---|
-| POST | `/` | `{ addressId, paymentMethod }` | 201 `OrderDetails` (cart emptied, stock reserved) | 400 empty cart / stock / unknown payment method / `errors.addressId` (not your address), 503/504 Identity unavailable |
+| POST | `/` | `{ addressId, paymentMethod }` | 201 `OrderDetails` (cart emptied, stock reserved) | 400 empty cart / stock / unknown payment method / total above EGP 99,999,999.99 / `errors.addressId` (not your address), 409 `conflict` (a parallel request changed the same stock: retry), 503/504 Identity unavailable |
 | GET | `/` | – | 200 `OrderSummary[]` (newest first) | |
 | GET | `/{orderId}` | – | 200 `OrderDetails` (owner or admin) | 404 |
 | GET | `/{orderId}/payments` | – | 200 `Payment[]` | 404 |
@@ -368,7 +376,7 @@ Status values:
 | Method | Path | Auth | Body | Success | Errors |
 |---|---|---|---|---|---|
 | GET | `/{paymentId}` | 👤 owner/admin | – | 200 `Payment` | 404 |
-| PATCH | `/{paymentId}/status` | 🛡 | `{ paymentStatus, transactionReference? }` | 200 `Payment` (`paymentDate` set when Paid) | 400, 404 |
+| PATCH | `/{paymentId}/status` | 🛡 | `{ paymentStatus, transactionReference? }` | 200 `Payment` (`paymentDate` set when Paid) | 400, 404, 409 transition not allowed (allowed: Pending → Paid \| Failed, Failed → Pending \| Paid, Paid → Refunded) |
 
 ### Seller workspace 🛍
 | Method | Path | Query | Success | Errors |
@@ -376,7 +384,7 @@ Status values:
 | GET | `/api/v1/seller/products` | admins: `?sellerId=` | 200 `Product[]` (incl. inactive) | 403 not approved |
 | GET | `/api/v1/seller/orders` | admins: `?sellerId=` | 200 `SellerOrderSummary[]` | 403 |
 | GET | `/api/v1/seller-orders/{sellerOrderId}/shipments` | – | 200 `Shipment[]` | 403, 404 |
-| PATCH | `/api/v1/shipments/{shipmentId}/status` | body `{ shippingStatus }` | 200 `Shipment` (`shippedAt` / `deliveredAt` set automatically) | 400, 403 other store, 404 |
+| PATCH | `/api/v1/shipments/{shipmentId}/status` | body `{ shippingStatus }` | 200 `Shipment` (`shippedAt` / `deliveredAt` set automatically; `Cancelled` puts the items back in stock) | 400, 403 other store, 404, 409 transition not allowed (forward only: Pending → Shipped → InTransit → Delivered; Cancelled only from Pending) |
 | GET | `/api/v1/inventory` | `?lowStockOnly=true&threshold=5` | 200 `Inventory[]` (own products; admin: all) | 400, 403 |
 | PUT | `/api/v1/inventory/{productId}` | body `{ stockQuantity }` | 200 `Inventory` | 400, 403, 404 |
 | POST | `/api/v1/inventory/{productId}/adjust` | body `{ quantityChange }` (≠ 0, e.g. `+10`, `-2`) | 200 `Inventory` | 400 would go below 0, 403, 404 |
@@ -436,8 +444,13 @@ read). A product that has small parts also gets the warning "Contains small part
 
 | Case | Response |
 |---|---|
-| `LITTLENEST_LOGIN_MAX_FAILURES` (default 5) wrong passwords for one email from one IP | `429 too_many_requests` + `Retry-After` for 15 minutes; a successful login resets the counter |
+| `LITTLENEST_LOGIN_MAX_FAILURES` (default 5) wrong passwords for one email from one IP (attempts still being checked count too, so parallel guesses cannot get past it) | `429 too_many_requests` + `Retry-After` for 15 minutes; a successful login resets the counter |
+| 4 × `LITTLENEST_LOGIN_MAX_FAILURES` wrong passwords for one email from any number of IPs | `429 too_many_requests` + `Retry-After` for 15 minutes for that account |
 | More than `LITTLENEST_REGISTER_PER_MINUTE` (default 60) registrations per minute from one IP | `429 too_many_requests` + `Retry-After: 60` |
+
+The client IP is the TCP peer address. Behind a reverse proxy, list the proxy addresses in
+`LITTLENEST_TRUSTED_PROXIES` so the services (and the AI service) take it from `X-Forwarded-For` instead;
+the header is ignored from anyone else, so clients cannot choose their own IP.
 
 ---
 

@@ -10,6 +10,8 @@ public static class ApiErrorCodes
     public const string BadRequest = "bad_request";
     public const string Unauthorized = "unauthorized";
     public const string InvalidCredentials = "invalid_credentials";
+    /// <summary>The session cannot be renewed (too old, password changed, account removed): sign in again.</summary>
+    public const string SessionExpired = "session_expired";
     public const string InvalidInternalKey = "invalid_internal_key";
     public const string Forbidden = "forbidden";
     public const string NotFound = "not_found";

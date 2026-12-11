@@ -12,6 +12,12 @@ public interface IUserProfileService
     Task<UserProfileDto?> GetAsync(int userId, CancellationToken cancellationToken = default);
     Task<ServiceResult> UpdateAsync(int userId, UpdateUserProfileDto dto, CancellationToken cancellationToken = default);
     Task<ServiceResult> ChangePasswordAsync(int userId, ChangePasswordDto dto, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// The stored password hash, or null when the user no longer exists. Only for deriving session stamps
+    /// (a password change ends older sessions); never return it to a client.
+    /// </summary>
+    Task<string?> GetPasswordHashAsync(int userId, CancellationToken cancellationToken = default);
 }
 
 public class UserProfileService : IUserProfileService
@@ -24,6 +30,12 @@ public class UserProfileService : IUserProfileService
         _db = db;
         _passwordHasher = passwordHasher;
     }
+
+    public async Task<string?> GetPasswordHashAsync(int userId, CancellationToken cancellationToken = default) =>
+        await _db.Users.AsNoTracking()
+            .Where(u => u.UserID == userId)
+            .Select(u => u.PasswordHash)
+            .FirstOrDefaultAsync(cancellationToken);
 
     public async Task<UserProfileDto?> GetAsync(int userId, CancellationToken cancellationToken = default)
     {

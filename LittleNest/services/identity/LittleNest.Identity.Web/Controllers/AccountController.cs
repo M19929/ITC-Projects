@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using LittleNest.Identity.BLL.Common;
 using LittleNest.Identity.BLL.Dtos;
 using LittleNest.Identity.BLL.Services;
 using LittleNest.Identity.Web.Authorization;
@@ -87,18 +88,28 @@ public class AccountController : Controller
         }
 
         var ip = HttpContext.Connection.RemoteIpAddress?.ToString();
-        if (_throttle.IsLocked(model.Email, ip, out _))
+        // Reserve the attempt before the (slow) password check, so parallel guesses cannot pass the limit.
+        if (!_throttle.TryBeginAttempt(model.Email, ip, out _))
         {
             Response.StatusCode = StatusCodes.Status429TooManyRequests;
             ModelState.AddModelError(string.Empty, "Too many failed sign-in attempts. Please wait 15 minutes and try again.");
             return View(model);
         }
 
-        var result = await _authService.LoginAsync(new LoginDto
+        ServiceResult<AuthenticatedUserDto> result;
+        try
         {
-            Email = model.Email,
-            Password = model.Password
-        }, cancellationToken);
+            result = await _authService.LoginAsync(new LoginDto
+            {
+                Email = model.Email,
+                Password = model.Password
+            }, cancellationToken);
+        }
+        catch
+        {
+            _throttle.Release(model.Email, ip);
+            throw;
+        }
 
         if (!result.Succeeded || result.Data == null)
         {

@@ -1,8 +1,9 @@
 /**
  * API configuration, read from Vite env variables (see .env.example).
  *
- * VITE_USE_MOCKS       "true" (default) serves the in-browser mock backend, no server needed.
+ * VITE_USE_MOCKS       "true" (default for `npm run dev`) serves the in-browser mock backend, no server needed.
  *                      "false" talks to the real LittleNest backends below.
+ *                      `npm run build` refuses to run unless it is set explicitly (see vite.config.ts).
  * VITE_IDENTITY_API    Identity service (auth, profile, addresses, children, sellers, wishlist).
  * VITE_COMMERCE_API    Commerce service (catalog, reviews, cart, orders, seller workspace, inventory).
  * VITE_AI_API          AI service (assistant chat, comparison, suitability, safety & fabric analysis).

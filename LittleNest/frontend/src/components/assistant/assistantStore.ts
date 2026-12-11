@@ -56,21 +56,26 @@ const subscribe = (l: () => void) => {
 
 let seq = 0;
 const nextId = () => `m${Date.now()}_${seq++}`;
+/** Bumped on clear(): a reply that comes back after the history was cleared (e.g. sign-out) is dropped. */
+let generation = 0;
 
 /** One conversation shared by the floating widget and the /assistant page. */
 export const assistantStore = {
   async send(text: string, child: ChildProfile | null) {
     const message = text.trim();
     if (!message || state.pending) return;
+    const asked = generation;
     set({ messages: [...state.messages, { id: nextId(), from: "user" as const, text: message }].slice(-MAX), pending: true });
     events.emit("assistant:ask", { length: message.length, withChild: Boolean(child) });
     try {
       const res = await assistantApi.chat({ message, child });
+      if (asked !== generation) return;
       set({
         pending: false,
         messages: [...state.messages, { id: nextId(), from: "bot" as const, text: res.reply, items: res.items, suggestions: res.suggestions, source: res.source, fresh: true, question: message }].slice(-MAX),
       });
     } catch (e) {
+      if (asked !== generation) return;
       set({
         pending: false,
         messages: [...state.messages, { id: nextId(), from: "bot" as const, text: `Sorry, I couldn't answer that: ${errorMessage(e)}`, error: true, question: message, fresh: true }],
@@ -84,9 +89,17 @@ export const assistantStore = {
     set({ messages: state.messages.map((m) => (m.id === id ? { ...m, feedback: m.feedback === value ? undefined : value } : m)) });
   },
   clear() {
+    generation++;
     set({ messages: [], pending: false });
   },
+  /** Current state, for non-React callers and tests. */
+  snapshot: (): Readonly<State> => state,
 };
+
+// The history can name children and show their recommendations: never hand it to the next person who
+// signs in on this device (or tab).
+events.on("auth:logout", () => assistantStore.clear());
+events.on("auth:expired", () => assistantStore.clear());
 
 export function useAssistant() {
   return useSyncExternalStore(subscribe, () => state, () => state);

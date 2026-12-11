@@ -107,7 +107,7 @@ public sealed class ProductsApiController : CommerceApiControllerBase
             ProductName = request.ProductName,
             Description = request.Description,
             Price = request.Price,
-            StockQuantity = request.StockQuantity,
+            StockQuantity = request.StockQuantity ?? 0,
             Sku = request.Sku,
             MinAgeMonths = request.MinAgeMonths,
             MaxAgeMonths = request.MaxAgeMonths,
@@ -141,13 +141,26 @@ public sealed class ProductsApiController : CommerceApiControllerBase
             return check;
         }
 
+        // Stock: omitted = left as it is (orders keep changing it). With expectedStockQuantity the new value is
+        // only written if the stock is still what the client saw; otherwise 409 and nothing is changed.
+        var stock = request.StockQuantity;
+        if (request.StockQuantity is int wanted && request.ExpectedStockQuantity is int expected)
+        {
+            stock = null;
+            if (wanted != expected && !await _products.TrySetStockAsync(productId, expected, wanted))
+            {
+                var current = (await _products.GetProductByIdAsync(productId))?.StockQuantity;
+                return ConflictProblem($"The stock changed since you opened this product (it is now {current}). Reload it and try again.");
+            }
+        }
+
         var ok = await _products.UpdateProductAsync(new UpdateProductDto
         {
             ProductId = product!.ProductId,
             ProductName = request.ProductName,
             Description = request.Description,
             Price = request.Price,
-            StockQuantity = request.StockQuantity,
+            StockQuantity = stock,
             Sku = request.Sku,
             IsActive = request.IsActive!.Value,
             MinAgeMonths = request.MinAgeMonths,

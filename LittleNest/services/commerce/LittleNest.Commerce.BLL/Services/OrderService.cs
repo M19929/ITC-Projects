@@ -18,6 +18,9 @@ namespace LittleNest.Commerce.BLL.Services
         public static readonly IReadOnlyList<string> PaymentMethods =
             new[] { "CashOnDelivery", "CreditCard", "DebitCard", "Wallet" };
 
+        /// <summary>Largest order total the database can store (Orders.TotalAmount is decimal(10,2)).</summary>
+        public const decimal MaxOrderTotal = OrderRepository.MaxOrderAmount;
+
         public static string? NormalizePaymentMethod(string? value) =>
             PaymentMethods.FirstOrDefault(m => string.Equals(m, value?.Trim(), StringComparison.OrdinalIgnoreCase));
 

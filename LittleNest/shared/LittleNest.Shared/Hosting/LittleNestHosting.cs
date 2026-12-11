@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
@@ -154,13 +155,33 @@ public static class LittleNestHosting
     };
 
     /// <summary>
-    /// Middleware order: correlation id (outermost, so the request log sees the final status) → exception handler →
+    /// Middleware order: forwarded headers (only with LITTLENEST_TRUSTED_PROXIES) → correlation id (outermost, so the request log sees the final status) → exception handler →
     /// problem bodies for empty API error responses → HTTPS (optional) → routing → CORS → authentication → authorization.
     /// </summary>
     public static void UseLittleNestDefaults(this WebApplication app, string? mvcErrorPath = null)
     {
         var settings = app.Services.GetRequiredService<LittleNestSettings>();
         var logger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("LittleNest.Host");
+
+        // Behind a reverse proxy every request comes from the proxy's address, so rate limits and login lockouts
+        // would be shared by all users. Take the client IP from X-Forwarded-For, but only when the TCP peer is one
+        // of the configured proxies (never from arbitrary clients, which could pick any IP they like).
+        if (settings.TrustedProxies.Count > 0)
+        {
+            var forwarded = new ForwardedHeadersOptions
+            {
+                ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+                ForwardLimit = settings.TrustedProxies.Count
+            };
+            forwarded.KnownIPNetworks.Clear();
+            forwarded.KnownProxies.Clear();
+            foreach (var proxy in settings.TrustedProxies)
+            {
+                forwarded.KnownProxies.Add(proxy);
+            }
+
+            app.UseForwardedHeaders(forwarded);
+        }
 
         app.UseMiddleware<CorrelationIdMiddleware>();
         if (mvcErrorPath != null && !app.Environment.IsDevelopment())

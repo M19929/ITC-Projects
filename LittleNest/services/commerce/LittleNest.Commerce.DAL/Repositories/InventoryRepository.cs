@@ -67,22 +67,15 @@ namespace LittleNest.Commerce.DAL.Repositories
             if (productId <= 0 || quantityChange == 0)
                 return false;
 
-            var product = await _context.Products
-                .FirstOrDefaultAsync(p => p.ProductId == productId);
+            // One atomic UPDATE (read-add-write in C# lost the stock changes of orders placed in between).
+            // The bounds keep the result within 0..int.MaxValue without overflowing in SQL.
+            var minimum = quantityChange < 0 ? -quantityChange : 0;
+            var maximum = quantityChange > 0 ? int.MaxValue - quantityChange : int.MaxValue;
+            var updated = await _context.Products
+                .Where(p => p.ProductId == productId && p.StockQuantity >= minimum && p.StockQuantity <= maximum)
+                .ExecuteUpdateAsync(s => s.SetProperty(p => p.StockQuantity, p => p.StockQuantity + quantityChange));
 
-            if (product == null)
-                return false;
-
-            int newQuantity = product.StockQuantity + quantityChange;
-
-            if (newQuantity < 0)
-                return false;
-
-            product.StockQuantity = newQuantity;
-
-            await _context.SaveChangesAsync();
-
-            return true;
+            return updated == 1;
         }
     }
 }

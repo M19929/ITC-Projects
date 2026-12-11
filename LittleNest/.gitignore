@@ -16,6 +16,8 @@ TestResults/
 # ---- Node / Vite / Playwright ----
 node_modules/
 dist/
+# ...but keep the vendored Bootstrap/jQuery files the legacy MVC/Identity pages load from wwwroot/lib/*/dist
+!**/wwwroot/lib/**/dist/
 dist-*/
 *.tsbuildinfo
 coverage/

@@ -113,6 +113,9 @@ export interface SellerProductInput {
   hasSmallParts: boolean;
   sizes: string[];
   colors: { id?: string; name: string; hex: string; stock: number; image?: string }[];
+  /** Editing: the total stock the form was opened with. Stock is only saved when it differs, and only if
+   *  the product still has this stock (orders may have changed it meanwhile). */
+  expectedStock?: number;
 }
 
 export interface SellerProductPatch {

@@ -226,6 +226,12 @@ public sealed partial class ReviewsApiController : CommerceApiControllerBase
         }
 
         var userId = CurrentUserId;
+
+        // Check and insert in one transaction, holding a key-range lock on (product, user): two parallel posts
+        // can no longer both pass the check and store duplicate reviews; the second one gets 409.
+        await using var transaction = await _db.Database.BeginTransactionAsync(ct);
+        await _db.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT ReviewID FROM Reviews WITH (UPDLOCK, HOLDLOCK) WHERE ProductID = {productId} AND UserID = {userId}", ct);
         if (await _db.Reviews.AnyAsync(r => r.ProductId == productId && r.UserId == userId, ct))
         {
             return ConflictProblem("You have already reviewed this product.");
@@ -241,6 +247,7 @@ public sealed partial class ReviewsApiController : CommerceApiControllerBase
         };
         _db.Reviews.Add(review);
         await _db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
         _logger.LogInformation("Review {ReviewId} added to product {ProductId} by user {UserId}", review.ReviewId, productId, userId);
 
         var author = await _db.Users.AsNoTracking().Where(u => u.UserId == userId).Select(u => u.FullName).FirstOrDefaultAsync(ct);

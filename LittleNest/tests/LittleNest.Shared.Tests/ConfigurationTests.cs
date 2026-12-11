@@ -51,6 +51,23 @@ public class SettingsTests
     }
 
     [Fact]
+    public void Trusted_proxies_are_opt_in_and_must_be_ip_addresses()
+    {
+        // Without it, X-Forwarded-For is ignored: a client cannot pick the IP used for rate limits and lockouts.
+        Assert.Empty(LittleNestSettings.Load(LittleNestService.Identity, TestEnv.Getter(TestEnv.Valid())).TrustedProxies);
+
+        var env = TestEnv.Valid();
+        env["LITTLENEST_TRUSTED_PROXIES"] = "10.0.0.5, ::1";
+        var proxies = LittleNestSettings.Load(LittleNestService.Identity, TestEnv.Getter(env)).TrustedProxies;
+        Assert.Equal(new[] { System.Net.IPAddress.Parse("10.0.0.5"), System.Net.IPAddress.IPv6Loopback }, proxies);
+
+        env["LITTLENEST_TRUSTED_PROXIES"] = "10.0.0.5, my-proxy";
+        var ex = Assert.Throws<ConfigurationValidationException>(() =>
+            LittleNestSettings.Load(LittleNestService.Identity, TestEnv.Getter(env)));
+        Assert.Contains(ex.Errors, e => e.Contains("LITTLENEST_TRUSTED_PROXIES") && e.Contains("my-proxy"));
+    }
+
+    [Fact]
     public void Valid_environment_loads_with_defaults()
     {
         var s = LittleNestSettings.Load(LittleNestService.Commerce, TestEnv.Getter(TestEnv.Valid()));

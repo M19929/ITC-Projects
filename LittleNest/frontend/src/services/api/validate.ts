@@ -131,6 +131,7 @@ export const clean = {
       stock: Number.isInteger(c.stock) ? cleanInt(c.stock, 0, 100_000) : -1,
       image: cleanImageSrc(c.image),
     })),
+    expectedStock: Number.isInteger(i.expectedStock) ? cleanInt(i.expectedStock, 0, Number.MAX_SAFE_INTEGER) : undefined,
   }),
 
   stockPatch: (p: { price?: number; stock?: Record<string, number> }) => ({

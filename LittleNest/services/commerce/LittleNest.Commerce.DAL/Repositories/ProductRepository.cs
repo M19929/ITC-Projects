@@ -44,8 +44,40 @@ namespace LittleNest.Commerce.DAL.Repositories
         // Update product
         public async Task UpdateAsync(Product product)
         {
-            _context.Products.Update(product);
+            // A product loaded by this context is tracked: saving writes only the columns that changed, so an
+            // edit of the name or price does not write back a StockQuantity that orders changed meanwhile.
+            // Update() would mark every column as modified.
+            if (_context.Entry(product).State == EntityState.Detached)
+            {
+                _context.Products.Update(product);
+            }
+
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<bool> TrySetStockAsync(int productId, int expectedQuantity, int newQuantity)
+        {
+            var updated = await _context.Products
+                .Where(p => p.ProductId == productId && p.StockQuantity == expectedQuantity)
+                .ExecuteUpdateAsync(s => s.SetProperty(p => p.StockQuantity, newQuantity));
+
+            // ExecuteUpdate bypasses the change tracker: refresh a product this request already loaded, so the
+            // response (and a later SaveChanges) sees the stock now in the database instead of the old value.
+            var tracked = _context.Products.Local.FirstOrDefault(p => p.ProductId == productId);
+            if (tracked != null)
+            {
+                var current = updated == 1
+                    ? newQuantity
+                    : await _context.Products.AsNoTracking()
+                        .Where(p => p.ProductId == productId)
+                        .Select(p => p.StockQuantity)
+                        .FirstOrDefaultAsync();
+                var property = _context.Entry(tracked).Property(p => p.StockQuantity);
+                property.CurrentValue = current;
+                property.OriginalValue = current;
+            }
+
+            return updated == 1;
         }
 
         // Soft delete product

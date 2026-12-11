@@ -2,6 +2,7 @@ using System.Security.Claims;
 using LittleNest.Identity.BLL.Dtos;
 using LittleNest.Identity.DAL.Data;
 using LittleNest.Identity.DAL.Enums;
+using LittleNest.Shared.Auth;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -83,6 +84,12 @@ public class DbRoleClaimsTransformation : IClaimsTransformation
         if (user.Role == UserRole.Seller && user.Approval == ApprovalStatus.Approved)
         {
             identity.AddClaim(new Claim(AppClaimTypes.SellerApproved, "true"));
+        }
+
+        // Keep the JWT session claims: POST /auth/refresh needs them to cap the session and detect password changes.
+        foreach (var claim in principal.FindAll(c => c.Type is LittleNestClaims.SessionStart or LittleNestClaims.SecurityStamp))
+        {
+            identity.AddClaim(new Claim(claim.Type, claim.Value));
         }
 
         return new ClaimsPrincipal(identity);

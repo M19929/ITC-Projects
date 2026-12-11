@@ -75,7 +75,8 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(StarletteHTTPException)
     async def _http(request: Request, exc: StarletteHTTPException):
         detail = {404: "The requested resource was not found.",
-                  405: "This HTTP method is not allowed for this endpoint."}.get(exc.status_code)
+                  405: "This HTTP method is not allowed for this endpoint.",
+                  413: "The request body is too large."}.get(exc.status_code)
         return problem(request, exc.status_code, None, detail)
 
     @app.exception_handler(Exception)

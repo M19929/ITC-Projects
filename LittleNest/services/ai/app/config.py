@@ -6,6 +6,7 @@ exit code 78 and a list of every problem, like Identity and Commerce do.
 """
 from __future__ import annotations
 
+import ipaddress
 import os
 import re
 import sys
@@ -71,6 +72,9 @@ class Settings:
     db_timeout: int
     chat_per_minute: int
     log_format: str
+    # Reverse proxies (exact IPs) whose X-Forwarded-For is trusted for the client IP (rate limits).
+    # Empty (default): the header is ignored and the TCP peer address is used, so it cannot be spoofed.
+    trusted_proxies: tuple[str, ...] = ()
 
 
 def build_odbc_connection(env: dict[str, str]) -> tuple[str | None, list[str]]:
@@ -154,6 +158,13 @@ def load_settings(overrides: dict[str, str] | None = None) -> Settings:
     odbc, db_errors = build_odbc_connection(env)
     errors += db_errors
 
+    proxies = tuple(p.strip() for p in env.get("LITTLENEST_TRUSTED_PROXIES", "").split(",") if p.strip())
+    for p in proxies:
+        try:
+            ipaddress.ip_address(p)
+        except ValueError:
+            errors.append(f"LITTLENEST_TRUSTED_PROXIES must list IP addresses (comma separated); '{p}' is not one.")
+
     settings = Settings(
         port=_int(env, "LITTLENEST_AI_PORT", 5103, 1, 65535, errors),
         bind_host=env.get("LITTLENEST_BIND_HOST", "localhost") or "localhost",
@@ -165,6 +176,7 @@ def load_settings(overrides: dict[str, str] | None = None) -> Settings:
         db_timeout=_int(env, "LITTLENEST_DB_COMMAND_TIMEOUT_SECONDS", 30, 1, 600, errors),
         chat_per_minute=_int(env, "LITTLENEST_AI_CHAT_PER_MINUTE", 30, 1, 1000, errors),
         log_format=(env.get("LITTLENEST_LOG_FORMAT") or "json").lower(),
+        trusted_proxies=proxies,
     )
     if errors:
         print("LittleNest AI service: invalid configuration:", file=sys.stderr)

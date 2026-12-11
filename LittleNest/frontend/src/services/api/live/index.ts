@@ -670,14 +670,15 @@ export async function createProduct(input: SellerProductInput): Promise<Product>
   return getProduct(String(created.productId));
 }
 
-async function putProduct(id: number, patch: Partial<{ productName: string; description: string | null; price: number; stockQuantity: number; minAgeMonths: number; maxAgeMonths: number; categoryId: number; isActive: boolean }>) {
+/** PUT with the current values for every field not in `patch`. Stock is left out unless the patch sets it:
+ *  re-sending the stock read a moment ago would undo orders placed in between. */
+async function putProduct(id: number, patch: Partial<{ productName: string; description: string | null; price: number; stockQuantity: number; expectedStockQuantity: number; minAgeMonths: number; maxAgeMonths: number; categoryId: number; isActive: boolean }>) {
   const current = await commerce.get<ApiProduct>(`/api/v1/products/${id}`);
   return remapFieldErrors(
     commerce.put<ApiProduct>(`/api/v1/products/${id}`, {
       productName: current.productName,
       description: current.description,
       price: current.price,
-      stockQuantity: current.stockQuantity,
       sku: current.sku,
       minAgeMonths: current.minAgeMonths,
       maxAgeMonths: current.maxAgeMonths,
@@ -691,11 +692,18 @@ async function putProduct(id: number, patch: Partial<{ productName: string; desc
 
 export async function updateProduct(id: string, input: SellerProductInput): Promise<Product> {
   const pid = numericId(id);
+  const stock = input.colors.reduce((s, c) => s + Math.max(0, c.stock), 0);
   await putProduct(pid, {
     productName: input.name,
     description: input.shortDescription || null,
     price: input.price,
-    stockQuantity: input.colors.reduce((s, c) => s + Math.max(0, c.stock), 0),
+    // Only when the seller changed it, together with the value the form showed: the server then refuses
+    // (409) instead of overwriting stock that orders changed while the form was open.
+    ...(input.expectedStock === undefined
+      ? { stockQuantity: stock }
+      : stock !== input.expectedStock
+        ? { stockQuantity: stock, expectedStockQuantity: input.expectedStock }
+        : {}),
     minAgeMonths: input.minAgeMonths,
     maxAgeMonths: input.maxAgeMonths,
     categoryId: await backendCategoryId(input.categoryId),

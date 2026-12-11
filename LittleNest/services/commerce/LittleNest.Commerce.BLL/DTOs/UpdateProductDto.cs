@@ -11,7 +11,8 @@ namespace LittleNest.Commerce.BLL.DTOs
 
         public decimal Price { get; set; }
 
-        public int StockQuantity { get; set; }
+        /// <summary>Null = leave the stock unchanged.</summary>
+        public int? StockQuantity { get; set; }
 
         public string? Sku { get; set; }
 

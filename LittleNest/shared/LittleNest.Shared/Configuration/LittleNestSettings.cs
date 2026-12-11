@@ -49,6 +49,12 @@ public sealed class LittleNestSettings
     public required int LoginMaxFailures { get; init; }
     public required int RegisterPerMinutePerIp { get; init; }
 
+    /// <summary>
+    /// Reverse proxies whose X-Forwarded-For / X-Forwarded-Proto headers are trusted (LITTLENEST_TRUSTED_PROXIES).
+    /// Empty (default): the headers are ignored and the TCP peer address is the client IP.
+    /// </summary>
+    public IReadOnlyList<System.Net.IPAddress> TrustedProxies { get; init; } = [];
+
     public string ListenUrl => $"http://{BindHost}:{Port}";
 
     public static LittleNestSettings Load(LittleNestService service, Func<string, string?>? get = null)
@@ -74,7 +80,8 @@ public sealed class LittleNestSettings
             Issuer = env.Required("LITTLENEST_JWT_ISSUER"),
             Audience = env.Required("LITTLENEST_JWT_AUDIENCE"),
             Secret = env.Required("LITTLENEST_JWT_SECRET", minLength: 32),
-            LifetimeMinutes = env.Int("LITTLENEST_JWT_LIFETIME_MINUTES", 60, 5, 24 * 60)
+            LifetimeMinutes = env.Int("LITTLENEST_JWT_LIFETIME_MINUTES", 60, 5, 24 * 60),
+            MaxSessionHours = env.Int("LITTLENEST_JWT_MAX_SESSION_HOURS", 24, 1, 720)
         };
 
         var commerceBase = env.RequiredUrl("LITTLENEST_COMMERCE_BASE_URL");
@@ -92,6 +99,19 @@ public sealed class LittleNestSettings
             else if (!Uri.TryCreate(origin, UriKind.Absolute, out var o) || o.AbsolutePath != "/")
             {
                 env.Fail($"LITTLENEST_CORS_ALLOWED_ORIGINS entry '{origin}' must be an origin like http://localhost:5173 (no path).");
+            }
+        }
+
+        var trustedProxies = new List<System.Net.IPAddress>();
+        foreach (var entry in env.List("LITTLENEST_TRUSTED_PROXIES"))
+        {
+            if (System.Net.IPAddress.TryParse(entry, out var address))
+            {
+                trustedProxies.Add(address);
+            }
+            else
+            {
+                env.Fail($"LITTLENEST_TRUSTED_PROXIES must list IP addresses (comma separated); '{entry}' is not one.");
             }
         }
 
@@ -119,7 +139,8 @@ public sealed class LittleNestSettings
                 : env.Bool("LITTLENEST_COMMERCE_LEGACY_MVC", false),
             UploadMaxBytes = env.Int("LITTLENEST_UPLOAD_MAX_BYTES", 5 * 1024 * 1024, 1024, 50 * 1024 * 1024),
             LoginMaxFailures = env.Int("LITTLENEST_LOGIN_MAX_FAILURES", 5, 3, 50),
-            RegisterPerMinutePerIp = env.Int("LITTLENEST_REGISTER_PER_MINUTE", 60, 1, 10_000)
+            RegisterPerMinutePerIp = env.Int("LITTLENEST_REGISTER_PER_MINUTE", 60, 1, 10_000),
+            TrustedProxies = trustedProxies
         };
 
         env.ThrowIfInvalid(serviceName);
@@ -133,4 +154,7 @@ public sealed class JwtSettings
     public required string Audience { get; init; }
     public required string Secret { get; init; }
     public required int LifetimeMinutes { get; init; }
+
+    /// <summary>POST /auth/refresh never extends a session past this many hours after the original sign-in.</summary>
+    public int MaxSessionHours { get; init; } = 24;
 }

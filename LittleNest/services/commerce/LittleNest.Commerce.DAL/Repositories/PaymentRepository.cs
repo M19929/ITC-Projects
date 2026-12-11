@@ -33,16 +33,27 @@ namespace LittleNest.Commerce.DAL.Repositories
         }
 
         // Update payment status
-        public async Task<bool> UpdateStatusAsync(
+        public async Task<StatusUpdateOutcome> UpdateStatusAsync(
             int paymentId,
             string paymentStatus,
+            IReadOnlyCollection<string> allowedFrom,
             string? transactionReference = null)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            // Lock the row so two concurrent changes (e.g. Paid and Failed) are checked one after the other.
+            await _context.Database.ExecuteSqlInterpolatedAsync(
+                $"SELECT PaymentID FROM Payments WITH (UPDLOCK, ROWLOCK) WHERE PaymentID = {paymentId}");
+
             var payment = await _context.Payments
                 .FirstOrDefaultAsync(p => p.PaymentId == paymentId);
 
             if (payment == null)
-                return false;
+                return StatusUpdateOutcome.NotFound;
+
+            // Same status: allowed (e.g. adding the transaction reference to a Paid payment).
+            if (payment.PaymentStatus != paymentStatus && !allowedFrom.Contains(payment.PaymentStatus))
+                return StatusUpdateOutcome.NotAllowed;
 
             payment.PaymentStatus = paymentStatus;
 
@@ -57,8 +68,9 @@ namespace LittleNest.Commerce.DAL.Repositories
             }
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
-            return true;
+            return StatusUpdateOutcome.Updated;
         }
     }
 }
