@@ -104,7 +104,8 @@ namespace LittleNest.Commerce.BLL.Services
             product.ProductName = productDto.ProductName.Trim();
             product.Description = productDto.Description;
             product.Price = productDto.Price;
-            product.StockQuantity = productDto.StockQuantity;
+            if (productDto.StockQuantity.HasValue)
+                product.StockQuantity = productDto.StockQuantity.Value;
             product.Sku = productDto.Sku.Trim();
             product.MinAgeMonths = productDto.MinAgeMonths;
             product.MaxAgeMonths = productDto.MaxAgeMonths;
@@ -115,6 +116,12 @@ namespace LittleNest.Commerce.BLL.Services
 
             return true;
         }
+
+        // Set the stock only if it still has the value the caller last saw (optimistic check, atomic in SQL)
+        public Task<bool> TrySetStockAsync(int productId, int expectedQuantity, int newQuantity) =>
+            productId <= 0 || expectedQuantity < 0 || newQuantity < 0
+                ? Task.FromResult(false)
+                : _productRepository.TrySetStockAsync(productId, expectedQuantity, newQuantity);
 
         // Deactivate product
         public async Task<bool> DeactivateProductAsync(int id)

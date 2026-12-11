@@ -113,6 +113,7 @@ export function ProductFormDrawer({ open, product, onClose, onSaved }: { open: b
       hasSmallParts: f.hasSmallParts,
       sizes: f.sizes.split(",").map((s) => s.trim()).filter(Boolean),
       colors: f.colors.map((c) => ({ id: c.id, name: c.name, hex: c.hex, stock: Number(c.stock), image: c.image })),
+      expectedStock: product ? product.colors.reduce((sum, c) => sum + c.stock, 0) : undefined,
     };
     setBusy(true);
     try {

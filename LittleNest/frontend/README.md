@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-3. Open http://localhost:5173. Requires Node.js 18.18+ (20 LTS or 22 LTS recommended). No `.env` is needed: without one the app uses the mock backend.
+3. Open http://localhost:5173. Requires Node.js 18.18+ (20 LTS or 22 LTS recommended). No `.env` is needed: without one the dev server uses the mock backend. (A production build, `npm run build`, needs `VITE_USE_MOCKS` set explicitly.)
 
 By default (`VITE_USE_MOCKS=true`) no backend is needed: an in-browser mock API serves the demo
 data. To run against the real Identity + Commerce services, see **Connecting the backend** below
@@ -42,7 +42,7 @@ use the accounts created by `scripts/seed-demo-catalog.mjs` (see the root README
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server |
-| `npm run build` | Type-check + production build to `dist/` |
+| `npm run build` | Type-check + production build to `dist/`. Requires `VITE_USE_MOCKS=false` (real backends) or `true` (demo data) to be set explicitly, so a production build never ships the mock backend by accident |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit tests (cart math, AI rules, input sanitising, HTTP client, API normalisers) |
 | `npm run typecheck` | TypeScript, strict mode |

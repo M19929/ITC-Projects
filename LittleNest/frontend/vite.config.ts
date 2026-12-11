@@ -45,11 +45,32 @@ function contentSecurityPolicy(env: Record<string, string>): Plugin {
     };
   }
 
-  export default defineConfig(({ mode }) => {
-    if (mode === "preview") process.env.VITE_ROUTER = "hash";
+/**
+ * A production build must say which backend it talks to. `npm run dev` keeps the mock default (no setup
+ * needed), but `vite build` without VITE_USE_MOCKS would silently ship the in-browser mock: demo logins
+ * and orders that never reach the server. The static demo preview (`--mode preview`) is a mock build by design.
+ */
+function requireExplicitBackend(command: string, mode: string, env: Record<string, string | undefined>) {
+  if (command !== "build" || mode === "preview") return;
+  const value = env.VITE_USE_MOCKS?.trim();
+  if (value === "true" || value === "false") return;
+  throw new Error(
+    `VITE_USE_MOCKS must be set to "false" (real LittleNest backends) or "true" (in-browser demo data) for a production build` +
+      (value ? `, got "${value}".` : ".") +
+      ` Set it in frontend/.env (see .env.example) or in the environment, e.g. VITE_USE_MOCKS=false npm run build.`,
+  );
+}
+
+  export default defineConfig(({ mode, command }) => {
+    if (mode === "preview") {
+      process.env.VITE_ROUTER = "hash";
+      process.env.VITE_USE_MOCKS ??= "true";
+    }
     singleBundle = process.env.VITE_ROUTER === "hash";
+    const env = { ...loadEnv(mode, process.cwd(), "VITE_"), ...process.env } as Record<string, string>;
+    requireExplicitBackend(command, mode, env);
     return {
-    plugins: [react(), contentSecurityPolicy({ ...loadEnv(mode, process.cwd(), "VITE_"), ...process.env } as Record<string, string>)],
+    plugins: [react(), contentSecurityPolicy(env)],
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },

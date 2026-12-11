@@ -45,7 +45,8 @@ public class ProductWriteRequest : IValidatableObject
     [Required, StringLength(200)] public string ProductName { get; init; } = string.Empty;
     [StringLength(2000)] public string? Description { get; init; }
     [Range(0.01, 99_999_999.99)] public decimal Price { get; init; }
-    [Range(0, int.MaxValue)] public int StockQuantity { get; init; }
+    /// <summary>Create: initial stock (default 0). Update: omit to leave the stock as it is.</summary>
+    [Range(0, int.MaxValue)] public int? StockQuantity { get; init; }
     [Required, StringLength(100, MinimumLength = 1)] public string Sku { get; init; } = string.Empty;
     [Range(0, 600)] public int? MinAgeMonths { get; init; }
     [Range(0, 600)] public int? MaxAgeMonths { get; init; }
@@ -69,6 +70,12 @@ public sealed class ProductCreateRequest : ProductWriteRequest
 public sealed class ProductUpdateRequest : ProductWriteRequest
 {
     [Required] public bool? IsActive { get; init; }
+
+    /// <summary>
+    /// Optional: the stock the client last saw. With it, stockQuantity is written only if the stock is still
+    /// this value (409 otherwise), so a form opened before some orders came in cannot undo their stock changes.
+    /// </summary>
+    [Range(0, int.MaxValue)] public int? ExpectedStockQuantity { get; init; }
 }
 
 public sealed record ProductResponse(

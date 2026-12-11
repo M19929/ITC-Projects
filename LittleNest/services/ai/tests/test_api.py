@@ -85,6 +85,38 @@ def test_validation_problem_shape(client):
     assert r.status_code == 413
 
 
+def test_body_limit_counts_streamed_bytes(client):
+    # A streamed (chunked) body has no Content-Length: the 16 KB limit must apply to the bytes received.
+    def big():
+        yield b'{"message": "'
+        for _ in range(40):
+            yield b"x" * 1024
+        yield b'"}'
+
+    r = client.post("/api/v1/ai/chat", content=big(), headers={"Content-Type": "application/json"})
+    assert r.status_code == 413, r.text
+    assert r.json()["code"] == "payload_too_large"
+    assert r.headers["x-correlation-id"]
+
+    def small():
+        yield b'{"message": "soft toys"}'
+
+    assert client.post("/api/v1/ai/chat", content=small(), headers={"Content-Type": "application/json"}).status_code == 200
+
+
+def test_rate_limiter_forgets_idle_callers():
+    from app.main import RateLimiter
+
+    clock = [1000.0]
+    limiter = RateLimiter(5, clock=lambda: clock[0])
+    for i in range(200):
+        limiter.check(f"ip:10.0.0.{i}")
+    assert len(limiter.hits) == 200
+    clock[0] += 61  # every caller has been idle for longer than the window
+    limiter.check("ip:10.0.1.1")
+    assert set(limiter.hits) == {"ip:10.0.1.1"}
+
+
 def test_recommendations_and_suitability_persist_enum_values(client, token, family):
     if family["child"] is None:
         pytest.skip("demo parent has no child")
@@ -169,4 +201,14 @@ def test_database_down_is_503_without_details(settings):
 def test_bad_config_exits_78():
     with pytest.raises(SystemExit) as e:
         load_settings({"LITTLENEST_JWT_SECRET": "short", "LITTLENEST_CORS_ALLOWED_ORIGINS": "*"})
+    assert e.value.code == 78
+
+
+def test_trusted_proxies_are_opt_in_and_validated():
+    # Default: X-Forwarded-For is ignored, so a client cannot pick its own rate-limit bucket.
+    assert load_settings({"LITTLENEST_TRUSTED_PROXIES": ""}).trusted_proxies == ()
+    s = load_settings({"LITTLENEST_TRUSTED_PROXIES": "10.0.0.5, ::1"})
+    assert s.trusted_proxies == ("10.0.0.5", "::1")
+    with pytest.raises(SystemExit) as e:
+        load_settings({"LITTLENEST_TRUSTED_PROXIES": "10.0.0.5,not-an-ip"})
     assert e.value.code == 78

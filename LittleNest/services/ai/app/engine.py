@@ -123,7 +123,39 @@ FABRIC_WORDS = re.compile(r"\b(fabric|materials?|cotton|organic)\b|قماش|خا
 
 
 def _normalise(text: str) -> str:
-    return re.sub(r"[٠-٩]", lambda m: str(AR_DIGITS.index(m.group(0))), text).replace("٫", ".").lower()
+    # Arabic-Indic digits -> 0-9, Arabic decimal separator "٫" -> ".", Arabic thousands separator "٬" -> ",".
+    return (re.sub(r"[٠-٩]", lambda m: str(AR_DIGITS.index(m.group(0))), text)
+            .replace("٫", ".").replace("٬", ",").lower())
+
+
+# Budget parsing. A number is only a budget when a currency is next to it ("under EGP 500", "500 جنيه")
+# or the message talks about price ("budget", "price", "سعر"...): "toys for kids under 3" is an age, not EGP 3.
+_NUMBER = r"(\d[\d,]*(?:\.\d+)?)(?!\d|[.,]\d)"
+# A lone "ج" is the currency only when it is not the start of a word (جاكيت = jacket).
+_CURRENCY = r"(?:\begp\b|\bl\.e\.?|\ble\b|e£|£|\bpounds?\b|جنيه(?:ات)?|ج\.م|ج(?![؀-ۿ]))"
+_LIMIT = r"(?:under|below|less than|max(?:imum)?|up to|cheaper than|within|أقل من|اقل من|لحد|حتى|في حدود|بحد أقصى)"
+_NOT_AGE = (r"(?!\s*-?\s*(?:months?|mos?\b|month-old|years?|yrs?|y\.?o\b|year-old|"
+            r"شهر|شهور|أشهر|اشهر|سنة|سنه|سنين|سنوات|عام|اعوام|أعوام))")
+_PRICE_WORDS = re.compile(r"\b(budget|price[sd]?|cost\w*|spend\w*|cheap\w*|afford\w*)\b|ميزاني|سعر|أسعار|اسعار|تكلف|ثمن")
+_BUDGET_WITH_CURRENCY = [
+    re.compile(rf"{_LIMIT}\s*{_CURRENCY}\s*{_NUMBER}"),
+    re.compile(rf"{_LIMIT}\s*{_NUMBER}\s*{_CURRENCY}"),
+    re.compile(rf"{_CURRENCY}\s*{_NUMBER}"),
+    re.compile(rf"{_NUMBER}\s*{_CURRENCY}"),
+]
+_BUDGET_WITH_PRICE_WORD = [
+    re.compile(rf"{_LIMIT}\s*{_NUMBER}{_NOT_AGE}"),
+    re.compile(rf"(?:budget|ميزاني\w*)\D{{0,12}}?{_NUMBER}{_NOT_AGE}"),
+]
+
+
+def _budget(q: str) -> float | None:
+    patterns = _BUDGET_WITH_CURRENCY + (_BUDGET_WITH_PRICE_WORD if _PRICE_WORDS.search(q) else [])
+    for rx in patterns:
+        m = rx.search(q)
+        if m:
+            return float(m.group(1).replace(",", ""))
+    return None
 
 
 def understand(message: str) -> dict[str, Any]:
@@ -144,12 +176,7 @@ def understand(message: str) -> dict[str, Any]:
     elif re.search(r"\btoddler\b", q):
         age = 30
 
-    budget: float | None = None
-    b = (re.search(r"(?:under|below|less than|max(?:imum)?|up to|cheaper than|within|أقل من|اقل من|لحد|حتى|في حدود|بحد أقصى)\s*(?:egp|le|l\.e\.?|e£|£)?\s*(\d[\d,]*(?:\.\d+)?)", q)
-         or re.search(r"(?:egp|le|e£)\s*(\d[\d,]*(?:\.\d+)?)", q)
-         or re.search(r"(\d[\d,]*(?:\.\d+)?)\s*(?:egp|le\b|l\.e|pounds?|جنيه|جنيهات|ج\.م|ج)", q))
-    if b:
-        budget = float(b.group(1).replace(",", ""))
+    budget = _budget(q)
 
     categories = [cid for cid, rx in CATEGORY_WORDS if rx.search(q)]
     keywords = [w for w in re.findall(r"[a-z]{3,}", q) if w not in STOP]

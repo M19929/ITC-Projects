@@ -9,8 +9,13 @@ namespace LittleNest.Commerce.DAL.Repositories
 
         Task<List<Shipment>> GetBySellerOrderIdAsync(int sellerOrderId);
 
-        Task<bool> UpdateStatusAsync(
+        /// <summary>
+        /// Moves the shipment to <paramref name="shippingStatus"/> if its current status is in
+        /// <paramref name="allowedFrom"/> (same status = no change). Cancelling puts the items back in stock.
+        /// </summary>
+        Task<StatusUpdateOutcome> UpdateStatusAsync(
             int shipmentId,
-            string shippingStatus);
+            string shippingStatus,
+            IReadOnlyCollection<string> allowedFrom);
     }
 }

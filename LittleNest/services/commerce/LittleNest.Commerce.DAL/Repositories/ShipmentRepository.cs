@@ -34,24 +34,42 @@ namespace LittleNest.Commerce.DAL.Repositories
         }
 
         // Update shipment, SellerOrder and main Order status
-        public async Task<bool> UpdateStatusAsync(
+        public async Task<StatusUpdateOutcome> UpdateStatusAsync(
             int shipmentId,
-            string shippingStatus)
+            string shippingStatus,
+            IReadOnlyCollection<string> allowedFrom)
         {
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
             try
             {
-                // Get shipment with related SellerOrder and main Order
+                // Lock the order row: status changes of one order (any of its shipments) are applied one after
+                // the other, each checked against what the previous one left, and the order roll-up below sees
+                // the other seller orders' current status.
+                await _context.Database.ExecuteSqlInterpolatedAsync(
+                    $@"SELECT o.OrderID FROM Orders o WITH (UPDLOCK, ROWLOCK)
+                       JOIN SellerOrders so ON so.OrderID = o.OrderID
+                       JOIN Shipments s ON s.SellerOrderID = so.SellerOrderID
+                       WHERE s.ShipmentID = {shipmentId}");
+
+                // Get shipment with related SellerOrder (and its items) and main Order
                 var shipment = await _context.Shipments
                     .Include(s => s.SellerOrder)
                         .ThenInclude(so => so.Order)
                             .ThenInclude(o => o.SellerOrders)
+                    .Include(s => s.SellerOrder)
+                        .ThenInclude(so => so.OrderItems)
                     .FirstOrDefaultAsync(s => s.ShipmentId == shipmentId);
 
                 if (shipment == null)
-                    return false;
+                    return StatusUpdateOutcome.NotFound;
+
+                if (shipment.ShippingStatus == shippingStatus)
+                    return StatusUpdateOutcome.Updated; // already there: nothing to change
+
+                if (!allowedFrom.Contains(shipment.ShippingStatus))
+                    return StatusUpdateOutcome.NotAllowed;
 
                 // Update shipment status
                 shipment.ShippingStatus = shippingStatus;
@@ -71,25 +89,40 @@ namespace LittleNest.Commerce.DAL.Repositories
 
                 // Update related SellerOrder
                 var sellerOrder = shipment.SellerOrder;
+                var wasCancelled = sellerOrder.Status == "Cancelled";
                 sellerOrder.Status = shippingStatus;
 
-                // Get all SellerOrders belonging to the main Order
-                var sellerOrders = sellerOrder.Order.SellerOrders;
+                // Cancelled (only possible before shipping): put the items back in stock, once per seller order.
+                // Atomic increments in ProductId order, the same lock order checkout uses.
+                if (shippingStatus == "Cancelled" && !wasCancelled)
+                {
+                    foreach (var line in sellerOrder.OrderItems.GroupBy(i => i.ProductId).OrderBy(g => g.Key))
+                    {
+                        var productId = line.Key;
+                        var quantity = line.Sum(i => i.Quantity);
+                        await _context.Products
+                            .Where(p => p.ProductId == productId)
+                            .ExecuteUpdateAsync(s => s.SetProperty(p => p.StockQuantity, p => p.StockQuantity + quantity));
+                    }
+                }
 
-                var statuses = sellerOrders
+                // Get all SellerOrders belonging to the main Order. Cancelled ones do not count while others are
+                // still active (Delivered + Cancelled is Delivered, not PartiallyDelivered forever).
+                var allStatuses = sellerOrder.Order.SellerOrders
                     .Select(so => so.Status)
                     .ToList();
+                var statuses = allStatuses.Where(s => s != "Cancelled").ToList();
 
                 // Calculate main Order status
                 string orderStatus;
 
-                if (statuses.All(s => s == "Delivered"))
-                {
-                    orderStatus = "Delivered";
-                }
-                else if (statuses.All(s => s == "Cancelled"))
+                if (statuses.Count == 0)
                 {
                     orderStatus = "Cancelled";
+                }
+                else if (statuses.All(s => s == "Delivered"))
+                {
+                    orderStatus = "Delivered";
                 }
                 else if (statuses.Any(s => s == "Delivered"))
                 {
@@ -130,7 +163,7 @@ namespace LittleNest.Commerce.DAL.Repositories
                 // Commit transaction
                 await transaction.CommitAsync();
 
-                return true;
+                return StatusUpdateOutcome.Updated;
             }
             catch
             {

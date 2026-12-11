@@ -20,6 +20,7 @@
     <ProjectReference Include="..\..\shared\LittleNest.Shared\LittleNest.Shared.csproj" />
     <ProjectReference Include="..\..\services\identity\LittleNest.Identity.DAL\LittleNest.Identity.DAL.csproj" />
     <ProjectReference Include="..\..\services\commerce\LittleNest.Commerce.DAL\LittleNest.Commerce.DAL.csproj" />
+    <ProjectReference Include="..\..\services\commerce\LittleNest.Commerce.BLL\LittleNest.Commerce.BLL.csproj" />
   </ItemGroup>
 
   <ItemGroup>

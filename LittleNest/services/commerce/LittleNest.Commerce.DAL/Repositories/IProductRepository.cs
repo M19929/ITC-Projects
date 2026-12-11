@@ -13,6 +13,9 @@ namespace LittleNest.Commerce.DAL.Repositories
 
         Task UpdateAsync(Product product);
 
+        /// <summary>Atomic compare-and-set of the stock. False if the product is gone or its stock changed.</summary>
+        Task<bool> TrySetStockAsync(int productId, int expectedQuantity, int newQuantity);
+
         Task<bool> DeactivateAsync(int id);
 
         Task<bool> SkuExistsAsync(string sku, int? exceptProductId);

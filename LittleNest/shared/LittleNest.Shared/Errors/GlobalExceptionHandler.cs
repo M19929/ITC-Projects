@@ -67,6 +67,13 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
                 detail = "The change conflicts with the current data (for example, the item just sold out). Refresh and try again.";
                 _logger.LogWarning(exception, "Database constraint rejected {Method} {Path}", context.Request.Method, context.Request.Path.Value);
                 break;
+            case var _ when DbErrors.IsConcurrencyConflict(exception):
+                status = StatusCodes.Status409Conflict;
+                code = ApiErrorCodes.Conflict;
+                title = "Conflict";
+                detail = "Another request changed the same data at the same moment. Nothing was saved: please try again.";
+                _logger.LogWarning(exception, "Concurrency conflict (deadlock, lock timeout or stale row) on {Method} {Path}", context.Request.Method, context.Request.Path.Value);
+                break;
             default:
                 status = StatusCodes.Status500InternalServerError;
                 code = ApiErrorCodes.InternalError;
@@ -95,11 +102,30 @@ internal static class DbErrors
     // library does not depend on EF Core or SqlClient.
     private static readonly int[] ConflictNumbers = [547, 2601, 2627];
 
-    public static bool IsConstraintViolation(Exception? ex)
+    // 1205 = chosen as deadlock victim, 1222 = lock request timeout: the transaction was rolled back and the
+    // same request can simply be retried.
+    private static readonly int[] ConcurrencyNumbers = [1205, 1222];
+
+    public static bool IsConstraintViolation(Exception? ex) => HasSqlError(ex, ConflictNumbers);
+
+    /// <summary>Deadlock victim, lock timeout, or EF Core's DbUpdateConcurrencyException (row changed or gone).</summary>
+    public static bool IsConcurrencyConflict(Exception? ex)
     {
         for (var e = ex; e != null; e = e.InnerException)
         {
-            if (e.GetType().Name == "SqlException" && e.GetType().GetProperty("Number")?.GetValue(e) is int n && ConflictNumbers.Contains(n))
+            if (e.GetType().Name == "DbUpdateConcurrencyException")
+            {
+                return true;
+            }
+        }
+        return HasSqlError(ex, ConcurrencyNumbers);
+    }
+
+    private static bool HasSqlError(Exception? ex, int[] numbers)
+    {
+        for (var e = ex; e != null; e = e.InnerException)
+        {
+            if (e.GetType().Name == "SqlException" && e.GetType().GetProperty("Number")?.GetValue(e) is int n && numbers.Contains(n))
             {
                 return true;
             }

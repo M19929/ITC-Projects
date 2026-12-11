@@ -3,9 +3,13 @@
 # Logs: .logs/{commerce,identity,ai}.log   PIDs: .run/*.pid   Stop with scripts/dev-down.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Same settings file the services read: $LITTLENEST_ENV_FILE if set (relative to where you run this), else ./.env.
+ENV_FILE="${LITTLENEST_ENV_FILE:-$ROOT/.env}"
+[[ "$ENV_FILE" == /* || "$ENV_FILE" =~ ^[A-Za-z]: ]] || ENV_FILE="$PWD/$ENV_FILE"
 cd "$ROOT"
-[[ -f .env ]] || { echo "Missing .env - run: cp .env.example .env  (then fill the CHANGE_ME values)"; exit 1; }
-envval() { grep -E "^$1=" .env | head -1 | cut -d= -f2- | sed -E 's/[[:space:]]+#.*$//'; }  # no `source`: values contain ';'
+[[ -f "$ENV_FILE" ]] || { echo "Missing $ENV_FILE - run: cp .env.example .env  (then fill the CHANGE_ME values), or set LITTLENEST_ENV_FILE"; exit 1; }
+export LITTLENEST_ENV_FILE="$ENV_FILE"  # the services (started from their own folders) read the same file
+envval() { grep -E "^$1=" "$ENV_FILE" | head -1 | cut -d= -f2- | sed -E 's/[[:space:]]+#.*$//' | tr -d '\r'; }  # no `source`: values contain ';'
 LITTLENEST_COMMERCE_PORT=$(envval LITTLENEST_COMMERCE_PORT); LITTLENEST_IDENTITY_PORT=$(envval LITTLENEST_IDENTITY_PORT)
 LITTLENEST_COMMERCE_BASE_URL=$(envval LITTLENEST_COMMERCE_BASE_URL); LITTLENEST_IDENTITY_BASE_URL=$(envval LITTLENEST_IDENTITY_BASE_URL)
 LITTLENEST_AI_PORT=$(envval LITTLENEST_AI_PORT); LITTLENEST_AI_BASE_URL=$(envval LITTLENEST_AI_BASE_URL)
@@ -14,7 +18,7 @@ mkdir -p .logs .run
 
 if command -v docker >/dev/null 2>&1 && ! docker ps --format '{{.Names}}' | grep -qx littlenest-sql; then
   echo "Starting SQL Server container..."
-  docker compose --env-file .env up -d sql
+  docker compose --env-file "$ENV_FILE" up -d sql
 fi
 
 echo "Building solution..."

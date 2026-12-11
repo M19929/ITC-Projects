@@ -80,7 +80,38 @@ export function parseMaterials(input: string): { name: string; percent: number }
 // ───────────── understanding a question ─────────────
 
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const normalise = (s: string) => s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d))).toLowerCase();
+// Arabic-Indic digits -> 0-9, Arabic decimal separator "٫" -> ".", Arabic thousands separator "٬" -> ",".
+const normalise = (s: string) =>
+  s.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d))).replace(/٫/g, ".").replace(/٬/g, ",").toLowerCase();
+
+// Budget parsing (same rules as services/ai/app/engine.py). A number is only a budget when a currency is
+// next to it ("under EGP 500", "500 جنيه") or the message talks about price ("budget", "price", "سعر"...):
+// "toys for kids under 3" is an age, not EGP 3.
+const NUMBER = String.raw`(\d[\d,]*(?:\.\d+)?)(?!\d|[.,]\d)`;
+// A lone "ج" is the currency only when it is not the start of a word (جاكيت = jacket).
+const CURRENCY = String.raw`(?:\begp\b|\bl\.e\.?|\ble\b|e£|£|\bpounds?\b|جنيه(?:ات)?|ج\.م|ج(?![؀-ۿ]))`;
+const LIMIT = String.raw`(?:under|below|less than|max(?:imum)?|up to|cheaper than|within|أقل من|اقل من|لحد|حتى|في حدود|بحد أقصى)`;
+const NOT_AGE = String.raw`(?!\s*-?\s*(?:months?|mos?\b|month-old|years?|yrs?|y\.?o\b|year-old|شهر|شهور|أشهر|اشهر|سنة|سنه|سنين|سنوات|عام|اعوام|أعوام))`;
+const PRICE_WORDS = /\b(budget|price[sd]?|cost\w*|spend\w*|cheap\w*|afford\w*)\b|ميزاني|سعر|أسعار|اسعار|تكلف|ثمن/;
+const BUDGET_WITH_CURRENCY = [
+  new RegExp(`${LIMIT}\\s*${CURRENCY}\\s*${NUMBER}`),
+  new RegExp(`${LIMIT}\\s*${NUMBER}\\s*${CURRENCY}`),
+  new RegExp(`${CURRENCY}\\s*${NUMBER}`),
+  new RegExp(`${NUMBER}\\s*${CURRENCY}`),
+];
+const BUDGET_WITH_PRICE_WORD = [
+  new RegExp(`${LIMIT}\\s*${NUMBER}${NOT_AGE}`),
+  new RegExp(`(?:budget|ميزاني[\\u0600-\\u06FF]*)\\D{0,12}?${NUMBER}${NOT_AGE}`),
+];
+
+function parseBudget(q: string): number | undefined {
+  const patterns = PRICE_WORDS.test(q) ? [...BUDGET_WITH_CURRENCY, ...BUDGET_WITH_PRICE_WORD] : BUDGET_WITH_CURRENCY;
+  for (const re of patterns) {
+    const m = q.match(re);
+    if (m) return Number(m[1].replace(/,/g, ""));
+  }
+  return undefined;
+}
 export const isArabic = (s: string) => /[؀-ۿ]/.test(s);
 
 const CATEGORY_WORDS: [CategoryId, RegExp][] = [
@@ -116,12 +147,7 @@ export function understand(message: string): Understood {
   else if (/\bnewborn\b|مولود|حديث الولادة/.test(q)) ageMonths = 0;
   else if (/\btoddler\b/.test(q)) ageMonths = 30;
 
-  let budget: number | undefined;
-  const b =
-    q.match(/(?:under|below|less than|max(?:imum)?|up to|cheaper than|within|أقل من|اقل من|لحد|حتى|في حدود|بحد أقصى)\s*(?:egp|le|l\.e\.?|e£|£)?\s*(\d[\d,]*(?:\.\d+)?)/) ??
-    q.match(/(?:egp|le|e£)\s*(\d[\d,]*(?:\.\d+)?)/) ??
-    q.match(/(\d[\d,]*(?:\.\d+)?)\s*(?:egp|le\b|l\.e|pounds?|جنيه|جنيهات|ج\.م)/);
-  if (b) budget = Number(b[1].replace(/,/g, ""));
+  const budget = parseBudget(q);
 
   const categories = CATEGORY_WORDS.filter(([, re]) => re.test(q)).map(([id]) => id);
   const keywords = (q.match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w));

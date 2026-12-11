@@ -19,11 +19,14 @@ import sys
 import threading
 import time
 import uuid
-from collections import defaultdict, deque
+from collections import deque
+from typing import Callable
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import auth, db, engine, errors, repository
 from .auth import Caller, optional_caller, required_caller
@@ -46,22 +49,61 @@ class _JsonLog(logging.Formatter):
 
 
 class RateLimiter:
-    """Small in-memory sliding window per caller (user id or client IP)."""
+    """Small in-memory sliding window per caller (user id or client IP). Callers idle for longer than the
+    window are dropped (swept at most once per window), so the table cannot grow without bound."""
 
-    def __init__(self, per_minute: int):
-        self.per_minute, self.hits, self.lock = per_minute, defaultdict(deque), threading.Lock()
+    WINDOW = 60.0
+
+    def __init__(self, per_minute: int, clock: Callable[[], float] = time.monotonic):
+        self.per_minute, self.clock, self.lock = per_minute, clock, threading.Lock()
+        self.hits: dict[str, deque[float]] = {}
+        self._last_sweep = clock()
+
+    def _sweep(self, now: float) -> None:
+        for key in [k for k, q in self.hits.items() if not q or now - q[-1] > self.WINDOW]:
+            del self.hits[key]
+        self._last_sweep = now
 
     def check(self, key: str) -> None:
-        now = time.monotonic()
+        now = self.clock()
         with self.lock:
-            q = self.hits[key]
-            while q and now - q[0] > 60:
+            if now - self._last_sweep >= self.WINDOW:
+                self._sweep(now)
+            q = self.hits.setdefault(key, deque())
+            while q and now - q[0] > self.WINDOW:
                 q.popleft()
             if len(q) >= self.per_minute:
                 retry = max(1, int(60 - (now - q[0])) + 1)
                 raise ApiError(429, "too_many_requests", "Too many assistant requests. Wait a moment and try again.",
                                headers={"Retry-After": str(retry)})
             q.append(now)
+
+
+class BodyLimit:
+    """Enforces the request-body limit on the bytes actually received. The Content-Length check in the
+    context middleware rejects honest large requests early; this also stops a chunked request (no
+    Content-Length) before more than `limit` bytes are buffered. The 413 is raised as an HTTPException,
+    which FastAPI re-raises from body parsing, so it becomes the usual problem+json response."""
+
+    def __init__(self, app: ASGIApp, limit: int):
+        self.app, self.limit = app, limit
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        received = 0
+
+        async def limited_receive() -> Message:
+            nonlocal received
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > self.limit:
+                    raise StarletteHTTPException(413, "The request body is too large.")
+            return message
+
+        await self.app(scope, limited_receive, send)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -80,6 +122,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                   description="Recommendations, assistant chat, comparison, suitability, safety and fabric analysis "
                               "grounded in LittleNestDB. Prices in EGP.")
     errors.install(app)
+    # Added first = innermost: the endpoint reads the body straight through it (no BaseHTTPMiddleware task group
+    # in between, which would wrap the 413 in an ExceptionGroup), and the response still passes through the
+    # context and CORS middleware below.
+    app.add_middleware(BodyLimit, limit=MAX_BODY_BYTES)
 
     @app.middleware("http")
     async def _context(request: Request, call_next):
@@ -272,5 +318,9 @@ def run() -> None:
     import uvicorn
 
     settings = load_settings()
+    # X-Forwarded-For is only honoured from the configured proxies (LITTLENEST_TRUSTED_PROXIES); by default
+    # the TCP peer is the client, so a caller cannot choose its own rate-limit bucket.
+    proxied = bool(settings.trusted_proxies)
     uvicorn.run(create_app(settings), host=settings.bind_host, port=settings.port, log_level="warning",
-                proxy_headers=False, server_header=False)
+                proxy_headers=proxied, forwarded_allow_ips=",".join(settings.trusted_proxies) if proxied else None,
+                server_header=False)

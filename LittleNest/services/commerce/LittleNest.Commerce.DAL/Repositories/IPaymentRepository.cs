@@ -9,9 +9,11 @@ namespace LittleNest.Commerce.DAL.Repositories
 
         Task<List<Payment>> GetByOrderIdAsync(int orderId);
 
-        Task<bool> UpdateStatusAsync(
+        /// <summary>Moves the payment to <paramref name="paymentStatus"/> if its current status is in <paramref name="allowedFrom"/>.</summary>
+        Task<StatusUpdateOutcome> UpdateStatusAsync(
             int paymentId,
             string paymentStatus,
+            IReadOnlyCollection<string> allowedFrom,
             string? transactionReference = null);
     }
 }

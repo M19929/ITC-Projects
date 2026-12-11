@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using LittleNest.Identity.BLL.Common;
 using LittleNest.Identity.BLL.Dtos;
 using LittleNest.Identity.BLL.Services;
 using LittleNest.Identity.DAL.Enums;
@@ -60,14 +62,25 @@ public sealed class AuthApiController : IdentityApiControllerBase
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken ct)
     {
         var ip = HttpContext.Connection.RemoteIpAddress?.ToString();
-        if (_throttle.IsLocked(request.Email, ip, out var retryAfter))
+        // Reserve the attempt before the (slow) password check, so parallel guesses cannot pass the limit.
+        if (!_throttle.TryBeginAttempt(request.Email, ip, out var retryAfter))
         {
-            _logger.LogWarning("Login refused: too many failed attempts from this address");
+            _logger.LogWarning("Login refused: too many failed attempts for this account or address");
             Response.Headers.RetryAfter = ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString();
             return ProblemResult(429, "Too many failed sign-in attempts. Please wait 15 minutes and try again.", ApiErrorCodes.TooManyRequests);
         }
 
-        var result = await _auth.LoginAsync(new LoginDto { Email = request.Email, Password = request.Password }, ct);
+        ServiceResult<AuthenticatedUserDto> result;
+        try
+        {
+            result = await _auth.LoginAsync(new LoginDto { Email = request.Email, Password = request.Password }, ct);
+        }
+        catch
+        {
+            _throttle.Release(request.Email, ip);
+            throw;
+        }
+
         if (!result.Succeeded)
         {
             _throttle.RecordFailure(request.Email, ip);
@@ -81,10 +94,35 @@ public sealed class AuthApiController : IdentityApiControllerBase
 
     /// <summary>
     /// Re-issues a token with the user's current role and seller status
-    /// (call after a seller application is approved). 200 / 401.
+    /// (call after a seller application is approved). The new token never lasts past
+    /// LITTLENEST_JWT_MAX_SESSION_HOURS after the original sign-in, and tokens issued before a password change
+    /// (or for a removed account) are not renewed. 200 / 401.
     /// </summary>
     [HttpPost("refresh")]
-    public async Task<ActionResult<AuthResponse>> Refresh(CancellationToken ct) => Ok(await IssueAsync(CurrentUserId, ct));
+    public async Task<ActionResult<AuthResponse>> Refresh(CancellationToken ct)
+    {
+        var sessionStart = JwtTokenIssuer.ReadSessionStart(User);
+        if (sessionStart == null || !_tokens.CanRenew(sessionStart.Value))
+        {
+            return UnauthorizedProblem("Your session has ended. Please sign in again.", ApiErrorCodes.SessionExpired);
+        }
+
+        var passwordHash = await _profiles.GetPasswordHashAsync(CurrentUserId, ct);
+        if (passwordHash == null)
+        {
+            return UnauthorizedProblem("This account no longer exists.", ApiErrorCodes.SessionExpired);
+        }
+
+        if (!_tokens.StampMatches(User.FindFirstValue(LittleNestClaims.SecurityStamp), passwordHash))
+        {
+            return UnauthorizedProblem("Your password was changed. Please sign in again.", ApiErrorCodes.SessionExpired);
+        }
+
+        var response = await TryIssueAsync(CurrentUserId, ct, sessionStart);
+        return response == null
+            ? UnauthorizedProblem("This account no longer exists.", ApiErrorCodes.SessionExpired)
+            : Ok(response);
+    }
 
     /// <summary>The authenticated user's account, including seller status. 200 / 401.</summary>
     [HttpGet("me")]
@@ -94,13 +132,24 @@ public sealed class AuthApiController : IdentityApiControllerBase
         return user == null ? NotFoundProblem("Account not found.") : Ok(user);
     }
 
-    private async Task<AuthResponse> IssueAsync(int userId, CancellationToken ct)
+    private async Task<AuthResponse> IssueAsync(int userId, CancellationToken ct) =>
+        await TryIssueAsync(userId, ct)
+        ?? throw new InvalidOperationException($"User {userId} disappeared while issuing a token.");
+
+    /// <summary>Null when the user no longer exists. <paramref name="sessionStart"/> is set when renewing.</summary>
+    private async Task<AuthResponse?> TryIssueAsync(int userId, CancellationToken ct, DateTime? sessionStart = null)
     {
-        var user = await LoadUserAsync(userId, ct)
-                   ?? throw new InvalidOperationException($"User {userId} disappeared while issuing a token.");
+        var user = await LoadUserAsync(userId, ct);
+        var passwordHash = await _profiles.GetPasswordHashAsync(userId, ct);
+        if (user == null || passwordHash == null)
+        {
+            return null;
+        }
+
         var (token, expires) = _tokens.Issue(
             user.UserId, user.Email, user.FullName, user.Role.ToString(),
-            user.Seller?.SellerId, user.Seller?.ApprovalStatus.ToString());
+            user.Seller?.SellerId, user.Seller?.ApprovalStatus.ToString(),
+            _tokens.SecurityStamp(passwordHash), sessionStart);
         return new AuthResponse(token, "Bearer", expires, (int)Math.Round((expires - DateTime.UtcNow).TotalSeconds), user);
     }
 

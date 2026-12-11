@@ -19,6 +19,23 @@ namespace LittleNest.Commerce.BLL.Services
                 "Cancelled"
             };
 
+        /// <summary>
+        /// Allowed moves: forward only along Pending → Shipped → InTransit → Delivered (steps may be skipped),
+        /// and Cancelled only while still Pending. Delivered and Cancelled are final.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string[]> NextStatuses =
+            new Dictionary<string, string[]>
+            {
+                ["Pending"] = ["Shipped", "InTransit", "Delivered", "Cancelled"],
+                ["Shipped"] = ["InTransit", "Delivered"],
+                ["InTransit"] = ["Delivered"],
+                ["Delivered"] = [],
+                ["Cancelled"] = []
+            };
+
+        public static IReadOnlyCollection<string> AllowedFrom(string target) =>
+            NextStatuses.Where(kv => kv.Value.Contains(target)).Select(kv => kv.Key).ToArray();
+
         public ShipmentService(IShipmentRepository shipmentRepository)
         {
             _shipmentRepository = shipmentRepository;
@@ -51,18 +68,23 @@ namespace LittleNest.Commerce.BLL.Services
 
         public async Task<bool> UpdateShipmentStatusAsync(
             int shipmentId,
+            string shippingStatus) =>
+            await ChangeShipmentStatusAsync(shipmentId, shippingStatus) == StatusUpdateOutcome.Updated;
+
+        public async Task<StatusUpdateOutcome> ChangeShipmentStatusAsync(
+            int shipmentId,
             string shippingStatus)
         {
-            if (shipmentId <= 0 ||
-                string.IsNullOrWhiteSpace(shippingStatus))
-            {
-                return false;
-            }
+            if (shipmentId <= 0)
+                return StatusUpdateOutcome.NotFound;
+
+            if (string.IsNullOrWhiteSpace(shippingStatus))
+                return StatusUpdateOutcome.InvalidStatus;
 
             shippingStatus = shippingStatus.Trim();
 
             if (!AllowedStatuses.Contains(shippingStatus))
-                return false;
+                return StatusUpdateOutcome.InvalidStatus;
 
             // Normalize status before saving
             shippingStatus = AllowedStatuses.First(
@@ -73,7 +95,8 @@ namespace LittleNest.Commerce.BLL.Services
 
             return await _shipmentRepository.UpdateStatusAsync(
                 shipmentId,
-                shippingStatus);
+                shippingStatus,
+                AllowedFrom(shippingStatus));
         }
 
         private static ShipmentDto MapToDto(

@@ -29,6 +29,12 @@ public static class LittleNestClaims
 {
     public const string SellerId = "seller_id";
     public const string SellerStatus = "seller_status";
+
+    /// <summary>When the user signed in (Unix seconds). Refreshed tokens keep it, so a session cannot be renewed forever.</summary>
+    public const string SessionStart = "ln_sst";
+
+    /// <summary>Derived from the password hash: a password change makes older tokens non-renewable.</summary>
+    public const string SecurityStamp = "ln_stamp";
 }
 
 public static class Policies
@@ -57,26 +63,49 @@ public static class ClaimsPrincipalExtensions
 /// <summary>Issues access tokens (used by the Identity service only).</summary>
 public sealed class JwtTokenIssuer
 {
+    /// <summary>A session this close to its maximum length is not renewed (the new token would be nearly useless).</summary>
+    private static readonly TimeSpan MinimumRenewal = TimeSpan.FromMinutes(1);
+
     private readonly JwtSettings _settings;
     private readonly SigningCredentials _credentials;
+    private readonly TimeProvider _clock;
 
-    public JwtTokenIssuer(LittleNestSettings settings)
+    public JwtTokenIssuer(LittleNestSettings settings, TimeProvider? clock = null)
     {
         _settings = settings.Jwt;
         _credentials = new SigningCredentials(LittleNestAuth.CreateSigningKey(_settings), SecurityAlgorithms.HmacSha256);
+        _clock = clock ?? TimeProvider.System;
     }
 
-    public (string Token, DateTime ExpiresAtUtc) Issue(int userId, string email, string fullName, string role, int? sellerId, string? sellerStatus)
+    public TimeSpan MaxSession => TimeSpan.FromHours(_settings.MaxSessionHours);
+
+    /// <param name="securityStamp">From <see cref="SecurityStamp"/>; checked again when the token is refreshed.</param>
+    /// <param name="sessionStartedAtUtc">The original sign-in time when renewing; null for a new sign-in.</param>
+    public (string Token, DateTime ExpiresAtUtc) Issue(int userId, string email, string fullName, string role, int? sellerId, string? sellerStatus,
+        string? securityStamp = null, DateTime? sessionStartedAtUtc = null)
     {
-        var now = DateTime.UtcNow;
+        var now = _clock.GetUtcNow().UtcDateTime;
+        var sessionStart = sessionStartedAtUtc ?? now;
         var expires = now.AddMinutes(_settings.LifetimeMinutes);
+        var sessionEnd = sessionStart.Add(MaxSession);
+        if (sessionEnd < expires)
+        {
+            expires = sessionEnd;
+        }
+
+        if (expires <= now)
+        {
+            throw new InvalidOperationException("The session has reached its maximum length; check CanRenew before renewing.");
+        }
+
         var claims = new Dictionary<string, object>
         {
             [JwtRegisteredClaimNames.Sub] = userId.ToString(),
             [JwtRegisteredClaimNames.Email] = email,
             [JwtRegisteredClaimNames.Name] = fullName,
             ["role"] = role,
-            [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString("N")
+            [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString("N"),
+            [LittleNestClaims.SessionStart] = new DateTimeOffset(DateTime.SpecifyKind(sessionStart, DateTimeKind.Utc)).ToUnixTimeSeconds().ToString()
         };
         if (sellerId.HasValue)
         {
@@ -86,6 +115,11 @@ public sealed class JwtTokenIssuer
         if (sellerStatus != null)
         {
             claims[LittleNestClaims.SellerStatus] = sellerStatus;
+        }
+
+        if (securityStamp != null)
+        {
+            claims[LittleNestClaims.SecurityStamp] = securityStamp;
         }
 
         var token = new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
@@ -101,6 +135,30 @@ public sealed class JwtTokenIssuer
 
         return (token, expires);
     }
+
+    /// <summary>True while a session that started at <paramref name="sessionStartedAtUtc"/> may still be renewed.</summary>
+    public bool CanRenew(DateTime sessionStartedAtUtc) =>
+        _clock.GetUtcNow().UtcDateTime < sessionStartedAtUtc.Add(MaxSession) - MinimumRenewal;
+
+    /// <summary>The sign-in time carried by a token, or null for tokens issued before sessions were tracked.</summary>
+    public static DateTime? ReadSessionStart(ClaimsPrincipal user) =>
+        long.TryParse(user.FindFirstValue(LittleNestClaims.SessionStart), out var seconds) && seconds > 0
+            ? DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime
+            : null;
+
+    /// <summary>
+    /// A short value that changes whenever the password hash changes (HMAC with the JWT secret, so the hash itself
+    /// never leaves the server and the stamp cannot be forged).
+    /// </summary>
+    public string SecurityStamp(string passwordHash)
+    {
+        var mac = HMACSHA256.HashData(Encoding.UTF8.GetBytes(_settings.Secret), Encoding.UTF8.GetBytes("ln-session|" + passwordHash));
+        return Convert.ToHexString(mac, 0, 16);
+    }
+
+    public bool StampMatches(string? stamp, string passwordHash) =>
+        stamp != null && CryptographicOperations.FixedTimeEquals(
+            Encoding.ASCII.GetBytes(stamp), Encoding.ASCII.GetBytes(SecurityStamp(passwordHash)));
 }
 
 public static class LittleNestAuth

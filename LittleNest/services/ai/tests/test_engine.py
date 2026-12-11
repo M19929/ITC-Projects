@@ -34,6 +34,29 @@ def test_understand_arabic():
     assert engine.understand("ملابس قطن لطفل 6 شهور")["ageMonths"] == 6
 
 
+def test_under_n_without_price_context_is_not_a_budget():
+    # "under 3" is an age, not EGP 3.
+    assert engine.understand("toys for kids under 3")["budget"] is None
+    u = engine.understand("toys under 3 years old")
+    assert u["ageMonths"] == 36 and u["budget"] is None
+    assert engine.understand("لعب لحد 3 سنين")["budget"] is None
+    # A bare "ج" at the start of a word (جاكيت = jacket) is not the currency.
+    assert engine.understand("عايز 2 جاكيت")["budget"] is None
+
+
+def test_under_n_with_price_context_is_a_budget():
+    assert engine.understand("toys under 500 EGP")["budget"] == 500
+    assert engine.understand("toys under 300, my budget is tight")["budget"] == 300
+    assert engine.understand("my budget is 750")["budget"] == 750
+    assert engine.understand("هدية بسعر أقل من 400")["budget"] == 400
+    assert engine.understand("لعبة ب 250 ج")["budget"] == 250
+
+
+def test_arabic_thousands_separator():
+    assert engine.understand("أقل من ١٬٥٠٠ جنيه")["budget"] == 1500
+    assert engine.understand("في حدود ٢٬٥٠٠٫٥٠ ج.م")["budget"] == 2500.5
+
+
 def test_fit_uses_shared_enum_vocabulary():
     ok, _ = engine.fit(product(), 12, "Lina")
     assert ok == "Suitable"

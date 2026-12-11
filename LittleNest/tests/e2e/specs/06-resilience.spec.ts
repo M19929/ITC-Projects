@@ -18,8 +18,13 @@ let customer: Session;
 let addressId: number;
 let categoryId: number;
 
+// Only restart Identity afterwards if these tests actually ran (and may have stopped it): when they are skipped,
+// e.g. services not started by dev-up.sh, afterAll must not run dev-up.sh (it would build and start services).
+let ran = false;
+
 test.beforeAll(async ({ request }) => {
   test.skip(!fs.existsSync(pidFile), 'services were not started with scripts/dev-up.sh');
+  ran = true;
   const admin = await loginAdmin(request);
   seller = await approvedSeller(request, 'resilience');
   categoryId = (await expectStatus(await request.post(`${COMMERCE}/api/v1/categories`, {
@@ -45,6 +50,10 @@ test.beforeAll(async ({ request }) => {
 });
 
 test.afterAll(() => {
+  if (!ran) {
+    return;
+  }
+
   // Restart Identity (dev-up only starts what is not running) and wait for readiness.
   execFileSync(path.join(REPO_ROOT, 'scripts', 'dev-up.sh'), { stdio: 'inherit', timeout: 180_000 });
 });
